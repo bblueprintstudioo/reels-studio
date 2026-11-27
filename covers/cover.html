@@ -3,7 +3,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Forum&family=Nunito:wght@500;600;700&family=Send+Flowers&display=block">
 <style>
 /* Cover reelska 1080 × 1920. Profilová mřížka ukazuje jen střed 1080 × 1440 (y 240–1680): všechen text drží uvnitř. */
-:root{--antracit:#222323;--bila:#fff;--svetla:#f0f1f0;--tepla:#e3e1df;--taupe:#968e87;--display:"Chic Societe Sans","Forum",Georgia,serif;--text:"Nunito",sans-serif;--script:"Send Flowers",cursive}
+:root{--antracit:#222323;--bila:#fff;--svetla:#f0f1f0;--tepla:#e3e1df;--taupe:#968e87;--vino:#967e7a;--display:"Forum",Georgia,serif;--text:"Nunito",sans-serif;--script:"Send Flowers",cursive}
 *{box-sizing:border-box;margin:0}
 html,body{width:1080px;height:1920px;overflow:hidden}
 .c{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:var(--text)}
@@ -22,6 +22,8 @@ h1 em{font-family:var(--script);font-style:normal;font-size:1.08em;line-height:.
 .foto .kick{color:#ece8e4}
 .svetly{background:var(--svetla);color:var(--antracit)} .svetly .kick{color:var(--taupe)} .svetly em,.svetly .sub{color:var(--taupe)}
 .tmavy{background:var(--antracit);color:var(--bila)} .tmavy .kick{color:#b9b2ab} .tmavy em,.tmavy .sub{color:var(--tepla)}
+/* Vínová: občasný akcent (accent:"vino") */
+.vino.svetly .kick,.vino.svetly em,.vino.svetly .sub{color:var(--vino)} .vino.tmavy .kick{color:#b8a29e} .vino.foto .kick{color:#e9d9d6}
 .photo{position:absolute;background:#fff center/cover no-repeat;border:16px solid #fff;box-shadow:0 18px 40px rgb(34 35 35 / .16)}
 .photo div{position:absolute;inset:0;background:center/cover no-repeat;filter:saturate(.92) sepia(.06)}
 .corner{position:absolute;inset:300px 70px auto 70px;display:flex;justify-content:space-between;font-weight:600;font-size:22px;letter-spacing:.3em;text-transform:uppercase;opacity:.75}
@@ -33,7 +35,7 @@ const esc = s => String(s||"").replace(/[&<>"]/g, m => ({"&":"&amp;","<":"&lt;",
 const fmt = s => esc(s).replace(/\*([^*]+)\*/g,"<em>$1</em>").replace(/\|/g,"<br>");
 const v = C.variant || "foto";
 const ty = C.textY || (v==="svetly" && C.photo ? 40 : 50);
-let h = `<div class="c ${v}" style="--ty:${ty}%;--hs:${C.size||184}px">`;
+let h = `<div class="c ${v}${C.accent==="vino"?" vino":""}" style="--ty:${ty}%;--hs:${C.size||184}px">`;
 if(v==="foto") h += `<div class="bg" style="background-image:url('${C.photo}');background-position:${C.focus||"center"}"></div><div class="shade"></div>`;
 if(v!=="foto" && C.series) h += `<div class="corner"><span>${esc(C.series)}</span><span>${esc(C.seriesNo||"")}</span></div>`;
 h += `<div class="stack">${C.kicker?`<p class="kick">${esc(C.kicker)}</p>`:""}<h1>${fmt(C.title)}</h1>${C.sub?`<p class="sub">${fmt(C.sub)}</p>`:""}</div>`;

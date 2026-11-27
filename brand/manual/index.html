@@ -7,10 +7,10 @@
 /* Layout: klidný jednosloupcový manuál ve stylu webu lucietomanova.cz — hodně vzduchu, ostré rohy, antracitové bloky, ukázky reelsek 9:16. */
 :root{
   /* Barvy značky (pevné, nemění se s tématem) */
-  --b-antracit:#222323; --b-cerna:#000000; --b-bila:#ffffff; --b-svetla:#f0f1f0; --b-tepla:#e3e1df; --b-taupe:#968e87;
+  --b-antracit:#222323; --b-cerna:#000000; --b-bila:#ffffff; --b-svetla:#f0f1f0; --b-tepla:#e3e1df; --b-taupe:#968e87; --b-vino:#967e7a;
   /* Barvy stránky (mění se s tématem) */
   --bg:#ffffff; --band:#f0f1f0; --fg:#111212; --muted:#5f5a56; --line:#e3e1df; --panel:#222323; --panel-fg:#ffffff; --accent:#968e87; --accent-fg:#ffffff;
-  --display:"Forum","Chic Societe Sans",Georgia,serif;
+  --display:"Forum",Georgia,serif;
   --text:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
@@ -48,8 +48,10 @@ p{margin:0}
 .words{display:flex;flex-wrap:wrap;gap:10px 28px;font-family:var(--display);font-size:26px}
 
 /* Barvy */
-.sw-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.sw-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.sw.wide{grid-column:span 2}
 @media (max-width:760px){.sw-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:420px){.sw.wide{grid-column:auto}}
 @media (max-width:420px){.sw-grid{grid-template-columns:minmax(0,1fr)}}
 .sw{display:flex;flex-direction:column;border:1px solid var(--line);background:var(--bg)}
 .chip{height:96px;border-bottom:1px solid var(--line)}
@@ -179,13 +181,13 @@ code:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offse
   <div class="in">
     <div class="mark-row">
       <div class="mark"><b>Lucie T.</b><span>Webdesign</span></div>
-      <div class="meta">Brand manuál pro reelska<br>Verze 2 · 27. 11. 2026</div>
+      <div class="meta">Brand manuál pro reelska<br>Verze 3 · 27. 11. 2026</div>
     </div>
     <div class="hero-grid">
       <div>
         <p class="kick">@lucie.tomanova · lucietomanova.cz</p>
         <h1>Reelska, která mají duši</h1>
-        <p class="lead">Podle tohoto manuálu dělám titulky a efekty do každého vašeho reelska. Vychází z webu lucietomanova.cz: minimalismus, teplé neutrální tóny, elegantní nadpisy a hodně vzduchu. Video má působit stejně klidně a kvalitně jako web.</p>
+        <p class="lead">Podle tohoto manuálu dělám titulky a efekty do každého vašeho reelska. Vychází z webu lucietomanova.cz: minimalismus, teplé neutrální tóny, elegantní nadpisy a hodně vzduchu. Video má působit stejně klidně a kvalitně jako web. Na dosavadní reelska nenavazuje: cílem je nový, profesionálnější styl.</p>
       </div>
       <div class="panel">
         <p class="kick">Tři slova značky</p>
@@ -202,18 +204,19 @@ code:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offse
   <div class="in">
     <div class="head">
       <p class="kick">01 · Barvy</p>
-      <h2>Teplé neutrály a jedna taupe</h2>
-      <p class="lead">Šest barev přímo z webu. Žádné syté barvy: video má působit jako fotky na webu, světle a přirozeně. Klepnutím na kód ho zkopírujete.</p>
+      <h2>Teplé neutrály, taupe a vínová</h2>
+      <p class="lead">Sedm barev přímo z webu. Vínová je občasný akcent pro chvíle, kdy má něco vyniknout. Žádné syté barvy: video má působit jako fotky na webu, světle a přirozeně. Klepnutím na kód ho zkopírujete.</p>
     </div>
     <div class="sw-grid" id="swatches"></div>
     <div class="ratio" aria-hidden="true">
       <div style="flex:45;background:var(--b-antracit)"></div>
       <div style="flex:25;background:var(--b-bila)"></div>
-      <div style="flex:15;background:var(--b-svetla)"></div>
-      <div style="flex:10;background:var(--b-tepla)"></div>
+      <div style="flex:14;background:var(--b-svetla)"></div>
+      <div style="flex:8;background:var(--b-tepla)"></div>
       <div style="flex:5;background:var(--b-taupe)"></div>
+      <div style="flex:3;background:var(--b-vino)"></div>
     </div>
-    <div class="ratio-l"><span>Poměr v grafice reelska: převládá antracit a bílá</span><span>taupe jen jako akcent, do 5 %</span></div>
+    <div class="ratio-l"><span>Poměr v grafice reelska: převládá antracit a bílá</span><span>taupe do 5 %, vínová jen občas, do 3 %</span></div>
   </div>
 </section>
 
@@ -229,7 +232,7 @@ code:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offse
       <div class="ty">
         <p class="kick">Nadpisy, hook, výzva</p>
         <span class="sample" style="font-family:var(--display)">Web, který má duši</span>
-        <dl><dt>Písmo</dt><dd>Chic Societe Sans (placené)</dd><dt>Náhrada</dt><dd>Forum, Google Fonts, zdarma</dd><dt>Řez</dt><dd>Regular, velká i malá písmena</dd></dl>
+        <dl><dt>Písmo</dt><dd>Forum, Google Fonts</dd><dt>Licence</dt><dd>Zdarma, i pro video a reklamu</dd><dt>Řez</dt><dd>Regular, velká i malá písmena</dd></dl>
       </div>
       <div class="ty">
         <p class="kick">Titulky</p>
@@ -249,7 +252,7 @@ code:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offse
       <div class="scale-row" role="row"><span>Zvýrazněné slovo</span><span>77 px · Forum</span><span style="font-family:var(--display);font-size:24px">duši</span></div>
       <div class="scale-row" role="row"><span>Štítek</span><span>28 px · Nunito 600</span><span style="font-weight:600;font-size:12px;letter-spacing:.32em;text-transform:uppercase">Kompletní tvorba webu</span></div>
     </div>
-    <p class="note">Chic Societe Sans použiji, až pošlete soubor písma. Ověřte prosím, že vaše licence pokrývá i video a sociální sítě. Webová licence to často nezahrnuje. Do té doby používám Forum, které je mu tvarem nejbližší a umí všechny české znaky.</p>
+    <p class="note">Písmo z webu, Chic Societe Sans, má licenci jen pro web, proto ho ve videu nepoužíváme. Forum je mu tvarem nejbližší, umí všechny české znaky a jeho licence (Open Font License) dovoluje jakékoli použití. Stejně tak Nunito a ručně psané Send Flowers.</p>
   </div>
 </section>
 
@@ -267,7 +270,7 @@ code:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offse
           <div class="cap dark"><span class="ln">Web, který opravdu</span><span class="ln">má <em>duši</em></span></div>
           <div class="bar"><div></div></div>
         </div>
-        <figcaption><b>A · Antracitový blok (výchozí)</b><span>Antracit 92 %, bílé Nunito 700, ostré rohy. Funguje na každém pozadí.</span></figcaption>
+        <figcaption><b>A · Antracitový blok (výchozí, potvrzeno)</b><span>Antracit 92 %, bílé Nunito 700, ostré rohy. Funguje na každém pozadí.</span></figcaption>
       </figure>
       <figure>
         <div class="reel okno" role="img" aria-label="Ukázka titulku ve světlém bloku">
@@ -360,6 +363,7 @@ code:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offse
           <div><p class="kick">Rytmus ve feedu</p><ul>
             <li>Střídat foto a plochu, ať se feed nezahltí tváří ani textem.</li>
             <li>Tmavé covery jen pro seriály, ať jsou poznat.</li>
+            <li>Vínová jen občas: prodejní a důležitá sdělení, nejvýš každý 4.–5. cover.</li>
             <li>Na fotce vždy vidět obličej nebo ruce s webem.</li>
             <li>Text na coveru = hook z videa, ne název.</li>
           </ul></div>
@@ -404,7 +408,7 @@ code:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offse
         <div class="trait"><b>Vřelý</b><span>Povzbuzujete a zvete: „Zkusme to spolu!“, „Jdete do toho?“</span></div>
         <div class="trait"><b>Srozumitelný</b><span>Technické věci vysvětlíte přirovnáním: „Je to jako s novým domem.“</span></div>
         <div class="trait"><b>Klidný</b><span>Žádný tlak a křik. Kvalita a radost místo „MUSÍTE“.</span></div>
-        <div class="trait"><b>Oslovení</b><span>Na webu vykáte. V reelskách zatím také, viz otevřené body.</span></div>
+        <div class="trait"><b>Oslovení</b><span>Vykáme, stejně jako na webu. Platí pro hooky, titulky i výzvy.</span></div>
       </div>
       <div class="qlist">
         <div><p class="quote">„Vytvořím smysluplný web, na který je radost pohledět.“</p><p class="src">Úvod webu</p></div>
@@ -461,10 +465,9 @@ code:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offse
       <h2>Co ještě potřebuji od vás</h2>
     </div>
     <ol class="open">
-      <li><div><b>Soubor písma Chic Societe Sans</b><span>A potvrzení, že licence dovoluje použití ve videu. Pak nahradím Forum.</span></div></li>
-      <li><div><b>Tykat, nebo vykat?</b><span>Web vyká. Na Instagramu se často tyká. Rozhodněte a sjednotím hooky i výzvy.</span></div></li>
+      <li><div><b>Vínová #967E7A</b><span>Na webu ji máte v nadpisech na stránce šablon. Tlačítka mají #968E87, to je Taupe. Pokud jste myslela jiný, sytější odstín, pošlete kód nebo screenshot.</span></div></li>
+      <li><div><b>Covery</b><span>Líbí se vám covery v sekci 05, nebo je mám upravit?</span></div></li>
       <li><div><b>Fotka a text na cover</b><span>Vyberu nejlepší záběr z videa. Pokud chcete jinou fotku, pošlete ji s videem. Text coveru můžete napsat, jinak použiji hook z videa.</span></div></li>
-      <li><div><b>Výchozí styl titulků</b><span>Navrhuji A, antracitový blok. Pokud se vám víc líbí B nebo C, přepnu výchozí.</span></div></li>
     </ol>
   </div>
 </section>
@@ -480,6 +483,7 @@ code:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offse
     ["Světle šedá","#F0F1F0","Světlý titulek, jmenovka, závěrečná karta."],
     ["Teplá šedá","#E3E1DF","Jemné linky a plochy, přechody."],
     ["Taupe","#968E87","Akcent: tlačítko, ukazatel průběhu. Jen velký text."],
+    ["Vínová","#967E7A","Občasný akcent: ručně psané slovo a štítek na coveru, tlačítko u prodejních reelsek. Nejvýš jednou na snímek."],
     ["Černá","#000000","Drobný text na světlé ploše."]
   ];
   const box = document.getElementById("swatches");
@@ -487,7 +491,7 @@ code:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offse
   let tt;
   const show = (msg) => { toast.textContent = msg; toast.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove("on"), 1600); };
   COLORS.forEach(([name, hex, role], i) => {
-    const el = document.createElement("div"); el.className = "sw";
+    const el = document.createElement("div"); el.className = i === 0 ? "sw wide" : "sw";
     const chip = document.createElement("div"); chip.className = "chip"; chip.style.background = hex;
     const info = document.createElement("div"); info.className = "info";
     const row = document.createElement("div"); row.className = "name";

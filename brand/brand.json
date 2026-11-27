@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 3,
   "updated": "2026-11-27",
   "source": "lucietomanova.cz (computed styles), Instagram bio @lucie.tomanova",
   "identity": {
@@ -35,6 +35,10 @@
       "hex": "#968E87",
       "role": "Akcent: tlačítko, ukazatel průběhu (jen velký text)"
     },
+    "vino": {
+      "hex": "#967E7A",
+      "role": "Občasný akcent (do 3 %): ručně psané slovo a štítek na coveru, tlačítko u prodejních reelsek; nejvýš 1× na snímek. Na webu v nadpisech stránky šablon."
+    },
     "cerna": {
       "hex": "#000000",
       "role": "Drobný text na světlé ploše"
@@ -42,10 +46,10 @@
   },
   "fonts": {
     "display": {
-      "family": "Chic Societe Sans",
-      "status": "placené, soubor zatím nedodán",
-      "fallback": "Forum",
-      "weight": 400
+      "family": "Forum",
+      "source": "Google Fonts (OFL)",
+      "weight": 400,
+      "note": "Chic Societe Sans z webu má licenci jen pro web, ve videu se nepoužívá."
     },
     "text": {
       "family": "Nunito",
@@ -112,7 +116,8 @@
       "durationS": 0.15,
       "translatePx": 12,
       "fade": true
-    }
+    },
+    "confirmed": true
   },
   "elements": {
     "hook": {
@@ -199,7 +204,7 @@
     ]
   },
   "tone": {
-    "address": "vykání (zatím, čeká na potvrzení)",
+    "address": "vykání (potvrzeno)",
     "traits": [
       "osobní",
       "vřelý",
@@ -229,9 +234,8 @@
     }
   },
   "open": [
-    "Soubor písma Chic Societe Sans + licence pro video",
-    "Tykat, nebo vykat v reelskách",
-    "Potvrdit výchozí styl titulků (A)",
+    "Potvrdit vínovou #967E7A (tlačítka na webu jsou #968E87 = taupe)",
+    "Zpětná vazba na covery",
     "Fotka a text na cover: záběr z videa, nebo vlastní fotka"
   ],
   "covers": {
@@ -253,6 +257,8 @@
       "handle @LUCIE.TOMANOVA y=1592"
     ],
     "template": "covers/cover.html",
-    "render": "node covers/render.js covers.json out/"
-  }
+    "render": "node covers/render.js covers.json out/",
+    "accentVino": "accent:\"vino\" – jen prodejní a důležité covery, max každý 4.–5."
+  },
+  "direction": "Nový, profesionálnější styl; nenavazovat na dosavadní reelska ve feedu."
 }
