@@ -24,12 +24,13 @@ h1 em{font-family:var(--display);font-style:italic;font-synthesis:style}
 .tmavy{background:var(--antracit);color:var(--bila)} .tmavy .kick{color:#b9b2ab} .tmavy em,.tmavy .sub{color:var(--tepla)}
 /* Vínová: občasný akcent (accent:"vino") */
 .vino.svetly .kick,.vino.svetly em,.vino.svetly .sub{color:var(--vino)} .vino.tmavy .kick{color:#b8a29e} .vino.foto .kick{color:#e9d9d6}
-/* Fotka na světlém coveru: split = přes celou šířku dole, arch = oblouk, fade = rozplynutí do pozadí */
+/* Fotka na světlém coveru: card = menší fotka bez rámečku (výchozí), split = přes celou šířku dole, arch = oblouk, fade = rozplynutí do pozadí */
 .ph{position:absolute;background:center/cover no-repeat;filter:saturate(.92) sepia(.06)}
+.ph.card{left:330px;top:1060px;width:420px;height:500px;box-shadow:0 18px 40px rgb(34 35 35 / .16)}
 .ph.split{left:0;right:0;top:1000px;bottom:0}
 .ph.arch{left:240px;width:600px;top:880px;height:810px;border-radius:300px 300px 0 0}
 .ph.fade{left:0;right:0;top:760px;bottom:0;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 38%);mask-image:linear-gradient(to bottom,transparent 0,#000 38%)}
-.svetly.hasph .handle{color:#fff;text-shadow:0 1px 10px rgb(0 0 0 / .45)}
+.svetly.hasph:not(.card) .handle{color:#fff;text-shadow:0 1px 10px rgb(0 0 0 / .45)}
 .svetly.hasph.arch .handle{color:var(--antracit);text-shadow:none;top:1712px}
 .foto .corner{text-shadow:0 1px 12px rgb(0 0 0 / .45);opacity:.9}
 .corner{position:absolute;inset:300px 70px auto 70px;display:flex;justify-content:space-between;font-weight:600;font-size:22px;letter-spacing:.3em;text-transform:uppercase;opacity:.75}
@@ -40,13 +41,13 @@ const C = window.COVER || {variant:"svetly",kicker:"Webdesign tip",title:"Web, k
 const esc = s => String(s||"").replace(/[&<>"]/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
 const fmt = s => esc(s).replace(/\*([^*]+)\*/g,"<em>$1</em>").replace(/\|/g,"<br>");
 const v = C.variant || "foto";
-const ps = C.photoStyle || "arch";
-const ty = C.textY || (v==="svetly" && C.photo ? 30 : 50);
+const ps = C.photoStyle || "card";
+const ty = C.textY || (v==="svetly" && C.photo ? (ps==="card" ? 37 : 30) : 50);
 let h = `<div class="c ${v}${C.accent==="vino"?" vino":""}${v==="svetly"&&C.photo?" hasph "+ps:""}" style="--ty:${ty}%;--hs:${C.size||184}px">`;
 if(v==="foto") h += `<div class="bg" style="background-image:url('${C.photo}');background-position:${C.focus||"center"}"></div><div class="shade"></div>`;
 if(C.series) h += `<div class="corner"><span>${esc(C.series)}</span><span>${esc(C.seriesNo||"")}</span></div>`;
 h += `<div class="stack">${C.kicker?`<p class="kick">${esc(C.kicker)}</p>`:""}<h1>${fmt(C.title)}</h1>${C.sub?`<p class="sub">${fmt(C.sub)}</p>`:""}</div>`;
-if(v==="svetly" && C.photo) h += `<div class="ph ${ps}" style="background-image:url('${C.photo}');background-position:${C.focus||"center"}"></div>`;
+if(v==="svetly" && C.photo) h += `<div class="ph ${ps}" style="background-image:url('${C.photo}');background-position:${C.focus||"center"}${ps==="card"?`;transform:rotate(${C.tilt??-2}deg)`:""}"></div>`;
 h += `<p class="handle">${esc(C.handle||"@lucie.tomanova")}</p></div>`;
 document.getElementById("root").innerHTML = h;
 </script></body></html>

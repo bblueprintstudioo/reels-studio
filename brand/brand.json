@@ -1,5 +1,5 @@
 {
-  "version": 5,
+  "version": 6,
   "updated": "2026-11-27",
   "source": "lucietomanova.cz (computed styles), Instagram bio @lucie.tomanova",
   "identity": {
@@ -246,7 +246,7 @@
     "gridCrop": "3:4, y 240–1680 – text drží uvnitř",
     "variants": {
       "foto": "záběr z videa, ztmavený střed, bílý text",
-      "svetly": "#F0F1F0, antracit text, taupe akcent, fotka v bílém rámečku",
+      "svetly": "#F0F1F0, antracit text, taupe akcent; menší fotka 420×500 bez rámečku, jemný stín, natočení −2° (photoStyle card). Alternativy split/arch/fade v šabloně, ale nevybrané.",
       "tmavy": "#222323, bílý text, akcent #E3E1DF, pro seriály s číslem dílu"
     },
     "structure": [
@@ -260,7 +260,8 @@
     "render": "node covers/render.js covers.json out/",
     "accentVino": "accent:\"vino\" – jen prodejní a důležité covery, max každý 4.–5.",
     "rejected": [
-      "ručně psané písmo (Send Flowers) – nelíbí se"
+      "ručně psané písmo (Send Flowers) – nelíbí se",
+      "bílý rámeček kolem fotky na světlém coveru"
     ]
   },
   "direction": "Nový, profesionálnější styl; nenavazovat na dosavadní reelska ve feedu.",
