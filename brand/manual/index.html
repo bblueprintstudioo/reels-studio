@@ -117,6 +117,15 @@ figcaption span{font-size:14px;color:var(--muted);line-height:1.45}
 .zone{position:absolute;left:0;right:0;background:repeating-linear-gradient(45deg,rgb(255 70 70 / .28) 0 6px,rgb(255 70 70 / .1) 6px 12px)}
 .safe-label{position:absolute;font-size:3cqw;font-weight:700;color:#fff;text-shadow:0 1px 3px #000;left:4%;}
 
+/* Covery */
+.cover-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:start}
+@media (max-width:900px){.cover-grid{grid-template-columns:minmax(0,1fr)}}
+.feed img,.full{width:100%;max-width:100%;height:auto;display:block}
+.feed{max-width:480px}
+.frames.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:460px){.frames.three figure{max-width:none;margin-inline:0}}
+.cover-side{min-width:0}
+
 /* Efekty a pravidla */
 .fx-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
 @media (max-width:760px){.fx-grid{grid-template-columns:minmax(0,1fr)}}
@@ -170,7 +179,7 @@ code:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offse
   <div class="in">
     <div class="mark-row">
       <div class="mark"><b>Lucie T.</b><span>Webdesign</span></div>
-      <div class="meta">Brand manuál pro reelska<br>Verze 1 · 27. 11. 2026</div>
+      <div class="meta">Brand manuál pro reelska<br>Verze 2 · 27. 11. 2026</div>
     </div>
     <div class="hero-grid">
       <div>
@@ -324,11 +333,47 @@ code:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offse
   </div>
 </section>
 
-<!-- ================= EFEKTY ================= -->
+<!-- ================= COVERY ================= -->
 <section class="band">
   <div class="in">
     <div class="head">
-      <p class="kick">05 · Efekty</p>
+      <p class="kick">05 · Covery reelsek</p>
+      <h2>Feed, který drží pohromadě</h2>
+      <p class="lead">Každé reelsko dostane cover 1080 × 1920. Všechny mají stejnou kostru: štítek, velký nadpis s jedním ručně psaným slovem, krátký podtitulek a handle dole. Díky tomu feed působí jako jeden celek, i když se střídají fotky a barevné plochy.</p>
+    </div>
+    <div class="cover-grid">
+      <figure class="feed"><img src="img/cover-grid.jpg" alt="Ukázka profilu se 3 × 3 covery v brandu" width="904" height="1204"><figcaption><span>Takhle covery vypadají v profilu. Instagram v mřížce ořízne cover na 3 : 4, proto text držím ve středu obrazu.</span></figcaption></figure>
+      <div class="cover-side">
+        <div class="frames three">
+          <figure><img class="full" src="img/cover-foto.jpg" alt="Cover s fotkou" width="540" height="960"><figcaption><b>Foto</b><span>Záběr z videa, jemně ztmavený střed. Hlavní typ.</span></figcaption></figure>
+          <figure><img class="full" src="img/cover-svetly.jpg" alt="Světlý cover" width="540" height="960"><figcaption><b>Světlý</b><span>Světle šedá plocha a fotka v bílém rámečku. Pro tipy.</span></figcaption></figure>
+          <figure><img class="full" src="img/cover-tmavy.jpg" alt="Tmavý cover" width="540" height="960"><figcaption><b>Tmavý</b><span>Antracit, bez fotky. Pro seriály s číslem dílu.</span></figcaption></figure>
+        </div>
+        <div class="dd" style="margin-top:24px">
+          <div><p class="kick">Kostra coveru</p><ul>
+            <li>Štítek: Nunito 600, verzálky, 30 px.</li>
+            <li>Nadpis: Forum 150–190 px, 2–3 řádky, max. 6 slov.</li>
+            <li>Jedno slovo ručně psaným písmem Send Flowers.</li>
+            <li>Podtitulek: ručně psaný, krátký, nepovinný.</li>
+            <li>Handle @LUCIE.TOMANOVA vždy na stejném místě.</li>
+          </ul></div>
+          <div><p class="kick">Rytmus ve feedu</p><ul>
+            <li>Střídat foto a plochu, ať se feed nezahltí tváří ani textem.</li>
+            <li>Tmavé covery jen pro seriály, ať jsou poznat.</li>
+            <li>Na fotce vždy vidět obličej nebo ruce s webem.</li>
+            <li>Text na coveru = hook z videa, ne název.</li>
+          </ul></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EFEKTY ================= -->
+<section>
+  <div class="in">
+    <div class="head">
+      <p class="kick">06 · Efekty</p>
       <h2>Klidný pohyb, žádný křik</h2>
       <p class="lead">Efekty mají podpořit, co říkáte, ne strhávat pozornost. Když zadáte efekt mimo tento seznam, upravím ho do stejného jemného stylu.</p>
     </div>
@@ -346,10 +391,10 @@ code:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offse
 </section>
 
 <!-- ================= TÓN ================= -->
-<section>
+<section class="band">
   <div class="in">
     <div class="head">
-      <p class="kick">06 · Tón komunikace</p>
+      <p class="kick">07 · Tón komunikace</p>
       <h2>Jako rozhovor s kamarádkou, která tomu rozumí</h2>
       <p class="lead">Podle textů na webu a bia na Instagramu. Píšete vřele, osobně a v první osobě, s praktickou radou a lehkostí.</p>
     </div>
@@ -385,10 +430,10 @@ code:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offse
 </section>
 
 <!-- ================= TECHNIKA ================= -->
-<section class="band">
+<section>
   <div class="in">
     <div class="head">
-      <p class="kick">07 · Technika</p>
+      <p class="kick">08 · Technika</p>
       <h2>Formát a bezpečné zóny</h2>
       <p class="lead">Instagram přes video kreslí své ovládání. Titulky a grafiku držím mimo červené zóny.</p>
     </div>
@@ -409,16 +454,16 @@ code:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offse
 </section>
 
 <!-- ================= OTEVŘENÉ BODY ================= -->
-<section>
+<section class="band">
   <div class="in">
     <div class="head">
-      <p class="kick">08 · Otevřené body</p>
+      <p class="kick">09 · Otevřené body</p>
       <h2>Co ještě potřebuji od vás</h2>
     </div>
     <ol class="open">
       <li><div><b>Soubor písma Chic Societe Sans</b><span>A potvrzení, že licence dovoluje použití ve videu. Pak nahradím Forum.</span></div></li>
       <li><div><b>Tykat, nebo vykat?</b><span>Web vyká. Na Instagramu se často tyká. Rozhodněte a sjednotím hooky i výzvy.</span></div></li>
-      <li><div><b>Ukázka vašich reelsek</b><span>Instagram mi bez přihlášení obrázky neukáže. 2–3 screenshoty reelsek, které se vám líbí, mi pomůžou doladit styl.</span></div></li>
+      <li><div><b>Fotka a text na cover</b><span>Vyberu nejlepší záběr z videa. Pokud chcete jinou fotku, pošlete ji s videem. Text coveru můžete napsat, jinak použiji hook z videa.</span></div></li>
       <li><div><b>Výchozí styl titulků</b><span>Navrhuji A, antracitový blok. Pokud se vám víc líbí B nebo C, přepnu výchozí.</span></div></li>
     </ol>
   </div>

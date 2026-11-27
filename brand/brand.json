@@ -8,61 +8,251 @@
     "markLabel": "WEBDESIGN",
     "handle": "@lucie.tomanova",
     "web": "lucietomanova.cz",
-    "keywords": ["Minimalismus", "Elegance", "Duše"]
+    "keywords": [
+      "Minimalismus",
+      "Elegance",
+      "Duše"
+    ]
   },
   "colors": {
-    "antracit":  { "hex": "#222323", "role": "Hlavní: titulkový blok, hook, ztmavení" },
-    "bila":      { "hex": "#FFFFFF", "role": "Text na antracitu a na videu" },
-    "svetla":    { "hex": "#F0F1F0", "role": "Světlý titulek, jmenovka, závěrečná karta" },
-    "tepla":     { "hex": "#E3E1DF", "role": "Jemné linky a plochy" },
-    "taupe":     { "hex": "#968E87", "role": "Akcent: tlačítko, ukazatel průběhu (jen velký text)" },
-    "cerna":     { "hex": "#000000", "role": "Drobný text na světlé ploše" }
+    "antracit": {
+      "hex": "#222323",
+      "role": "Hlavní: titulkový blok, hook, ztmavení"
+    },
+    "bila": {
+      "hex": "#FFFFFF",
+      "role": "Text na antracitu a na videu"
+    },
+    "svetla": {
+      "hex": "#F0F1F0",
+      "role": "Světlý titulek, jmenovka, závěrečná karta"
+    },
+    "tepla": {
+      "hex": "#E3E1DF",
+      "role": "Jemné linky a plochy"
+    },
+    "taupe": {
+      "hex": "#968E87",
+      "role": "Akcent: tlačítko, ukazatel průběhu (jen velký text)"
+    },
+    "cerna": {
+      "hex": "#000000",
+      "role": "Drobný text na světlé ploše"
+    }
   },
   "fonts": {
-    "display": { "family": "Chic Societe Sans", "status": "placené, soubor zatím nedodán", "fallback": "Forum", "weight": 400 },
-    "text":    { "family": "Nunito", "source": "Google Fonts", "captionWeight": 700, "cleanCaptionWeight": 800 },
-    "label":   { "family": "Nunito", "weight": 600, "uppercase": true, "letterSpacingEm": 0.32 }
+    "display": {
+      "family": "Chic Societe Sans",
+      "status": "placené, soubor zatím nedodán",
+      "fallback": "Forum",
+      "weight": 400
+    },
+    "text": {
+      "family": "Nunito",
+      "source": "Google Fonts",
+      "captionWeight": 700,
+      "cleanCaptionWeight": 800
+    },
+    "label": {
+      "family": "Nunito",
+      "weight": 600,
+      "uppercase": true,
+      "letterSpacingEm": 0.32
+    },
+    "script": {
+      "family": "Send Flowers",
+      "source": "Google Fonts",
+      "use": "jedno slovo v nadpisu coveru + podtitulek"
+    }
   },
-  "typeScalePx": { "hook": 82, "cta": 78, "caption": 64, "emphasis": 77, "label": 28 },
+  "typeScalePx": {
+    "hook": 82,
+    "cta": 78,
+    "caption": 64,
+    "emphasis": 77,
+    "label": 28
+  },
   "captions": {
     "default": "A",
     "styles": {
-      "A": { "name": "Antracitový blok", "bg": "#222323", "bgOpacity": 0.92, "fg": "#FFFFFF", "radius": 0 },
-      "B": { "name": "Světlý blok", "bg": "#F0F1F0", "bgOpacity": 0.95, "fg": "#222323", "radius": 0 },
-      "C": { "name": "Bez podkladu", "fg": "#FFFFFF", "shadow": true, "bottomScrim": true }
+      "A": {
+        "name": "Antracitový blok",
+        "bg": "#222323",
+        "bgOpacity": 0.92,
+        "fg": "#FFFFFF",
+        "radius": 0
+      },
+      "B": {
+        "name": "Světlý blok",
+        "bg": "#F0F1F0",
+        "bgOpacity": 0.95,
+        "fg": "#222323",
+        "radius": 0
+      },
+      "C": {
+        "name": "Bez podkladu",
+        "fg": "#FFFFFF",
+        "shadow": true,
+        "bottomScrim": true
+      }
     },
     "emphasis": "klíčové slovo v písmu display, 1.2× velikost, bez změny barvy",
-    "maxLines": 2, "wordsPerCaption": [2, 5], "centerYPercent": [62, 66],
-    "uppercase": false, "emoji": false,
-    "enter": { "durationS": 0.15, "translatePx": 12, "fade": true }
+    "maxLines": 2,
+    "wordsPerCaption": [
+      2,
+      5
+    ],
+    "centerYPercent": [
+      62,
+      66
+    ],
+    "uppercase": false,
+    "emoji": false,
+    "enter": {
+      "durationS": 0.15,
+      "translatePx": 12,
+      "fade": true
+    }
   },
   "elements": {
-    "hook": { "timeS": [0, 3], "topPercent": 13, "bg": "antracit", "label": "uppercase spaced", "rule": "tenká bílá linka 55 %" },
-    "lowerThird": { "timeS": [0.5, 3.5], "bg": "svetla", "content": ["Lucie T.", "WEBDESIGN", "@lucie.tomanova"] },
-    "endCard": { "durationS": [2, 3], "background": "rozmazaný záběr + antracit 45 %", "card": "svetla", "button": "taupe" },
-    "progressBar": { "heightPx": 6, "color": "taupe", "position": "bottom", "minVideoS": 30 }
+    "hook": {
+      "timeS": [
+        0,
+        3
+      ],
+      "topPercent": 13,
+      "bg": "antracit",
+      "label": "uppercase spaced",
+      "rule": "tenká bílá linka 55 %"
+    },
+    "lowerThird": {
+      "timeS": [
+        0.5,
+        3.5
+      ],
+      "bg": "svetla",
+      "content": [
+        "Lucie T.",
+        "WEBDESIGN",
+        "@lucie.tomanova"
+      ]
+    },
+    "endCard": {
+      "durationS": [
+        2,
+        3
+      ],
+      "background": "rozmazaný záběr + antracit 45 %",
+      "card": "svetla",
+      "button": "taupe"
+    },
+    "progressBar": {
+      "heightPx": 6,
+      "color": "taupe",
+      "position": "bottom",
+      "minVideoS": 30
+    }
   },
   "effects": {
-    "punchZoom": { "from": 1.0, "to": 1.06, "durationS": 0.25, "maxPerVideo": 3 },
-    "slowZoom": { "from": 1.0, "to": 1.05 },
-    "grade": { "name": "jemný teplý", "saturation": -0.08, "temperature": 6, "shadows": 10, "contrast": -0.04 },
-    "transition": { "type": "crossfade", "durationS": 0.2 },
-    "textEnter": { "durationS": 0.4, "translatePx": 24, "easing": "ease-out" },
-    "jumpCut": { "pauseOverS": 0.4, "keepS": 0.15 },
-    "music": { "style": "klidná akustická / lo-fi", "duckDb": -20 },
-    "avoid": ["glitch", "shake", "flash", "swipe", "neonové barvy", "karaoke po slovech", "VELKÁ PÍSMENA v titulcích"]
+    "punchZoom": {
+      "from": 1.0,
+      "to": 1.06,
+      "durationS": 0.25,
+      "maxPerVideo": 3
+    },
+    "slowZoom": {
+      "from": 1.0,
+      "to": 1.05
+    },
+    "grade": {
+      "name": "jemný teplý",
+      "saturation": -0.08,
+      "temperature": 6,
+      "shadows": 10,
+      "contrast": -0.04
+    },
+    "transition": {
+      "type": "crossfade",
+      "durationS": 0.2
+    },
+    "textEnter": {
+      "durationS": 0.4,
+      "translatePx": 24,
+      "easing": "ease-out"
+    },
+    "jumpCut": {
+      "pauseOverS": 0.4,
+      "keepS": 0.15
+    },
+    "music": {
+      "style": "klidná akustická / lo-fi",
+      "duckDb": -20
+    },
+    "avoid": [
+      "glitch",
+      "shake",
+      "flash",
+      "swipe",
+      "neonové barvy",
+      "karaoke po slovech",
+      "VELKÁ PÍSMENA v titulcích"
+    ]
   },
   "tone": {
     "address": "vykání (zatím, čeká na potvrzení)",
-    "traits": ["osobní", "vřelý", "srozumitelný", "klidný"],
-    "vocabulary": ["smysluplný", "kvalitní", "s duší", "radost", "minimalistický", "omrkněte", "společně"]
+    "traits": [
+      "osobní",
+      "vřelý",
+      "srozumitelný",
+      "klidný"
+    ],
+    "vocabulary": [
+      "smysluplný",
+      "kvalitní",
+      "s duší",
+      "radost",
+      "minimalistický",
+      "omrkněte",
+      "společně"
+    ]
   },
-  "output": { "width": 1080, "height": 1920, "fps": 30, "codec": "H.264", "audio": "AAC",
-    "safeZonesPx": { "top": 220, "bottom": 380, "right": 130 } },
+  "output": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "codec": "H.264",
+    "audio": "AAC",
+    "safeZonesPx": {
+      "top": 220,
+      "bottom": 380,
+      "right": 130
+    }
+  },
   "open": [
     "Soubor písma Chic Societe Sans + licence pro video",
     "Tykat, nebo vykat v reelskách",
-    "Screenshoty 2–3 reelsek z Instagramu",
-    "Potvrdit výchozí styl titulků (A)"
-  ]
+    "Potvrdit výchozí styl titulků (A)",
+    "Fotka a text na cover: záběr z videa, nebo vlastní fotka"
+  ],
+  "covers": {
+    "size": [
+      1080,
+      1920
+    ],
+    "gridCrop": "3:4, y 240–1680 – text drží uvnitř",
+    "variants": {
+      "foto": "záběr z videa, ztmavený střed, bílý text",
+      "svetly": "#F0F1F0, antracit text, taupe akcent, fotka v bílém rámečku",
+      "tmavy": "#222323, bílý text, akcent #E3E1DF, pro seriály s číslem dílu"
+    },
+    "structure": [
+      "štítek Nunito 600 verzálky 30 px",
+      "nadpis Forum 150–190 px, 2–3 řádky, max 6 slov",
+      "jedno slovo Send Flowers",
+      "podtitulek Send Flowers 66 px (nepovinný)",
+      "handle @LUCIE.TOMANOVA y=1592"
+    ],
+    "template": "covers/cover.html",
+    "render": "node covers/render.js covers.json out/"
+  }
 }
