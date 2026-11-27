@@ -128,6 +128,18 @@ figcaption span{font-size:14px;color:var(--muted);line-height:1.45}
 @media (max-width:460px){.frames.three figure{max-width:none;margin-inline:0}}
 .cover-side{min-width:0}
 
+/* Osobní */
+.place{position:absolute;left:7%;top:13%;display:flex;flex-direction:column;gap:2cqw;color:#fff;text-shadow:0 1px 10px rgb(0 0 0 / .5)}
+.place span{font-size:3cqw;font-weight:600;letter-spacing:.34em;text-transform:uppercase}
+.place i{display:block;width:16cqw;border-top:1px solid rgb(255 255 255 / .8)}
+.cmp-wrap{overflow-x:auto;margin-top:40px}
+.cmp{width:100%;min-width:560px;border-collapse:collapse;font-size:15px}
+.cmp th,.cmp td{text-align:left;vertical-align:top;padding:12px 14px 12px 0;border-bottom:1px solid var(--line)}
+.cmp thead th{font-size:12px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+.cmp tbody th{font-weight:700;width:110px}
+.cmp td{color:var(--muted)}
+.cmp td:last-child{color:var(--fg)}
+
 /* Efekty a pravidla */
 .fx-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
 @media (max-width:760px){.fx-grid{grid-template-columns:minmax(0,1fr)}}
@@ -181,7 +193,7 @@ code:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offse
   <div class="in">
     <div class="mark-row">
       <div class="mark"><b>Lucie T.</b><span>Webdesign</span></div>
-      <div class="meta">Brand manuál pro reelska<br>Verze 4 · 27. 11. 2026</div>
+      <div class="meta">Brand manuál pro reelska<br>Verze 5 · 27. 11. 2026</div>
     </div>
     <div class="hero-grid">
       <div>
@@ -373,11 +385,62 @@ code:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offse
   </div>
 </section>
 
-<!-- ================= EFEKTY ================= -->
+<!-- ================= OSOBNÍ ================= -->
 <section>
   <div class="in">
     <div class="head">
-      <p class="kick">06 · Efekty</p>
+      <p class="kick">06 · Osobní reelska</p>
+      <h2>Ze života, ve stejném stylu</h2>
+      <p class="lead">Kromě práce sdílíte i osobní život, třeba cestu se dvěma dětmi do Mexika. Tahle reelska mají stejné barvy, písmo a kostru coveru, aby feed držel pohromadě. Jsou ale volnější, víc vyprávějí a nic neprodávají.</p>
+    </div>
+    <div class="frames">
+      <figure><img class="full" src="img/cover-osobni.jpg" alt="Osobní cover Mexiko se dvěma dětmi" width="540" height="960"><figcaption><b>Cover · seriál z cest</b><span>Foto cover s názvem seriálu a číslem dílu. Ukázka je z fotky z webu, ve skutečnosti použiji záběr z Mexika.</span></figcaption></figure>
+      <figure>
+        <div class="reel okno" role="img" aria-label="Ukázka štítku místa a titulku v osobním reelsku">
+          <div style="position:absolute;inset:0 0 auto 0;height:32%;background:linear-gradient(rgb(34 35 35 / .5),rgb(34 35 35 / 0))"></div><div class="place"><span>Tulum · Mexiko</span><i></i></div>
+          <div class="cap dark"><span class="ln">Ráno na pláži,</span><span class="ln">odpoledne <em>práce</em></span></div>
+        </div>
+        <figcaption><b>Štítek místa</b><span>Místo jmenovky. Prostrkané verzálky a tenká linka, 3 s na začátku.</span></figcaption>
+      </figure>
+      <figure><img class="full" src="img/cover-osobni2.jpg" alt="Osobní cover Jak pracuji na cestách" width="540" height="960"><figcaption><b>Cover · propojení práce a života</b><span>Světlý cover pro témata na pomezí, třeba jak pracujete na cestách.</span></figcaption></figure>
+    </div>
+    <div class="cmp-wrap">
+      <table class="cmp">
+        <thead><tr><th scope="col"></th><th scope="col">Pracovní reelsko</th><th scope="col">Osobní reelsko</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Cíl</th><td>Poradit, ukázat práci, prodat šablonu</td><td>Ukázat, kdo jste. Budovat vztah a důvěru</td></tr>
+          <tr><th scope="row">Štítek</th><td>Webdesign tip, Šablona, Real talk</td><td>Z cest · Mexiko, Rodinný deník, Osobně</td></tr>
+          <tr><th scope="row">Cover</th><td>Foto, světlý i tmavý</td><td>Hlavně foto. Delší cesta jako seriál s číslem dílu</td></tr>
+          <tr><th scope="row">Titulky</th><td>Styl A</td><td>Styl A. U krajin a moře bez podkladu (C), ať záběr vynikne</td></tr>
+          <tr><th scope="row">Grafika</th><td>Hook, jmenovka, výzva</td><td>Štítek místa místo jmenovky. Hook jen když něco vyprávíte</td></tr>
+          <tr><th scope="row">Tempo</th><td>Mluvíte do kamery, pauzy vystřižené</td><td>Víc krátkých záběrů (0,8–2 s), střih do rytmu hudby</td></tr>
+          <tr><th scope="row">Hudba</th><td>Klidná, hluboko pod hlasem</td><td>Může být výraznější, když nemluvíte</td></tr>
+          <tr><th scope="row">Barvy</th><td>Jemný teplý</td><td>Stejný. Moře a nebe nepřesycovat, ať feed drží</td></tr>
+          <tr><th scope="row">Výzva</th><td>Uložit, napsat komentář, web</td><td>Jemná: „Pokračování příště“, „Chcete víc z Mexika?“, nebo žádná</td></tr>
+          <tr><th scope="row">Tón</th><td>Vykání, praktické rady</td><td>Vykání, vyprávění v první osobě, víc emocí a humoru</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="dd">
+      <div><p class="kick">Rytmus</p><ul>
+        <li>Zhruba každé 4.–5. reelsko osobní. Profil zůstane pracovní, ale lidský.</li>
+        <li>Když to jde, propojit obojí: práce na cestách, rodina a podnikání.</li>
+        <li>Delší cestu rozdělit do seriálu, ať se lidé vracejí.</li>
+      </ul></div>
+      <div><p class="kick">Soukromí</p><ul>
+        <li>Jména dětí uvedu jen tehdy, když je sama napíšete.</li>
+        <li>Přesné místo pobytu ukážu až zpětně nebo obecně (Mexiko, Yucatán), pokud neřeknete jinak.</li>
+        <li>Záběry dětí volíte vy. Já je jen sestříhám a upravím.</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EFEKTY ================= -->
+<section class="band">
+  <div class="in">
+    <div class="head">
+      <p class="kick">07 · Efekty</p>
       <h2>Klidný pohyb, žádný křik</h2>
       <p class="lead">Efekty mají podpořit, co říkáte, ne strhávat pozornost. Když zadáte efekt mimo tento seznam, upravím ho do stejného jemného stylu.</p>
     </div>
@@ -395,10 +458,10 @@ code:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offse
 </section>
 
 <!-- ================= TÓN ================= -->
-<section class="band">
+<section>
   <div class="in">
     <div class="head">
-      <p class="kick">07 · Tón komunikace</p>
+      <p class="kick">08 · Tón komunikace</p>
       <h2>Jako rozhovor s kamarádkou, která tomu rozumí</h2>
       <p class="lead">Podle textů na webu a bia na Instagramu. Píšete vřele, osobně a v první osobě, s praktickou radou a lehkostí.</p>
     </div>
@@ -434,10 +497,10 @@ code:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offse
 </section>
 
 <!-- ================= TECHNIKA ================= -->
-<section>
+<section class="band">
   <div class="in">
     <div class="head">
-      <p class="kick">08 · Technika</p>
+      <p class="kick">09 · Technika</p>
       <h2>Formát a bezpečné zóny</h2>
       <p class="lead">Instagram přes video kreslí své ovládání. Titulky a grafiku držím mimo červené zóny.</p>
     </div>
@@ -458,10 +521,10 @@ code:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offse
 </section>
 
 <!-- ================= OTEVŘENÉ BODY ================= -->
-<section class="band">
+<section>
   <div class="in">
     <div class="head">
-      <p class="kick">09 · Otevřené body</p>
+      <p class="kick">10 · Otevřené body</p>
       <h2>Co ještě potřebuji od vás</h2>
     </div>
     <ol class="open">

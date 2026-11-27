@@ -1,5 +1,5 @@
 {
-  "version": 4,
+  "version": 5,
   "updated": "2026-11-27",
   "source": "lucietomanova.cz (computed styles), Instagram bio @lucie.tomanova",
   "identity": {
@@ -263,5 +263,57 @@
       "ručně psané písmo (Send Flowers) – nelíbí se"
     ]
   },
-  "direction": "Nový, profesionálnější styl; nenavazovat na dosavadní reelska ve feedu."
+  "direction": "Nový, profesionálnější styl; nenavazovat na dosavadní reelska ve feedu.",
+  "contentTypes": {
+    "pracovni": {
+      "goal": "poradit, ukázat práci, prodat",
+      "kickers": [
+        "Webdesign tip",
+        "Šablona",
+        "Real talk"
+      ],
+      "covers": [
+        "foto",
+        "svetly",
+        "tmavy"
+      ],
+      "captions": "A",
+      "elements": [
+        "hook",
+        "jmenovka",
+        "výzva"
+      ]
+    },
+    "osobni": {
+      "goal": "ukázat, kdo je, budovat vztah",
+      "kickers": [
+        "Z cest · Mexiko",
+        "Rodinný deník",
+        "Osobně"
+      ],
+      "covers": [
+        "foto (hlavně), seriál s číslem dílu",
+        "svetly pro práce+život"
+      ],
+      "captions": "A; u krajin a moře C",
+      "elements": [
+        "štítek místa (verzálky + linka, 3 s) místo jmenovky",
+        "hook jen při vyprávění"
+      ],
+      "pace": "krátké záběry 0,8–2 s, střih do rytmu hudby",
+      "music": "může být výraznější, když nemluví",
+      "grade": "jemný teplý, moře a nebe nepřesycovat",
+      "cta": [
+        "Pokračování příště",
+        "Chcete víc z Mexika?",
+        "žádná"
+      ],
+      "tone": "vykání, vyprávění v 1. osobě, víc emocí a humoru",
+      "privacy": [
+        "jména dětí jen když je napíše",
+        "přesné místo pobytu zpětně nebo obecně, pokud neřekne jinak"
+      ]
+    },
+    "rhythm": "zhruba každé 4.–5. reelsko osobní"
+  }
 }

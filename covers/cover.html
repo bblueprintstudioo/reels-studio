@@ -26,6 +26,7 @@ h1 em{font-family:var(--display);font-style:italic;font-synthesis:style}
 .vino.svetly .kick,.vino.svetly em,.vino.svetly .sub{color:var(--vino)} .vino.tmavy .kick{color:#b8a29e} .vino.foto .kick{color:#e9d9d6}
 .photo{position:absolute;background:#fff center/cover no-repeat;border:16px solid #fff;box-shadow:0 18px 40px rgb(34 35 35 / .16)}
 .photo div{position:absolute;inset:0;background:center/cover no-repeat;filter:saturate(.92) sepia(.06)}
+.foto .corner{text-shadow:0 1px 12px rgb(0 0 0 / .45);opacity:.9}
 .corner{position:absolute;inset:300px 70px auto 70px;display:flex;justify-content:space-between;font-weight:600;font-size:22px;letter-spacing:.3em;text-transform:uppercase;opacity:.75}
 </style></head>
 <body><div id="root"></div>
@@ -37,7 +38,7 @@ const v = C.variant || "foto";
 const ty = C.textY || (v==="svetly" && C.photo ? 40 : 50);
 let h = `<div class="c ${v}${C.accent==="vino"?" vino":""}" style="--ty:${ty}%;--hs:${C.size||184}px">`;
 if(v==="foto") h += `<div class="bg" style="background-image:url('${C.photo}');background-position:${C.focus||"center"}"></div><div class="shade"></div>`;
-if(v!=="foto" && C.series) h += `<div class="corner"><span>${esc(C.series)}</span><span>${esc(C.seriesNo||"")}</span></div>`;
+if(C.series) h += `<div class="corner"><span>${esc(C.series)}</span><span>${esc(C.seriesNo||"")}</span></div>`;
 h += `<div class="stack">${C.kicker?`<p class="kick">${esc(C.kicker)}</p>`:""}<h1>${fmt(C.title)}</h1>${C.sub?`<p class="sub">${fmt(C.sub)}</p>`:""}</div>`;
 if(v==="svetly" && C.photo) h += `<div class="photo" style="left:${C.photoX||330}px;top:${C.photoY||1060}px;width:420px;height:500px;transform:rotate(${C.tilt??-2}deg)"><div style="background-image:url('${C.photo}');background-position:${C.focus||"center"}"></div></div>`;
 h += `<p class="handle">${esc(C.handle||"@lucie.tomanova")}</p></div>`;
