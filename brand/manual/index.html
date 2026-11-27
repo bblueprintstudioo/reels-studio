@@ -1,0 +1,461 @@
+<title>Brand manuál Lucie T.</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Forum&family=Nunito:wght@300;400;500;600;700;800&display=swap">
+<style>
+/* Layout: klidný jednosloupcový manuál ve stylu webu lucietomanova.cz — hodně vzduchu, ostré rohy, antracitové bloky, ukázky reelsek 9:16. */
+:root{
+  /* Barvy značky (pevné, nemění se s tématem) */
+  --b-antracit:#222323; --b-cerna:#000000; --b-bila:#ffffff; --b-svetla:#f0f1f0; --b-tepla:#e3e1df; --b-taupe:#968e87;
+  /* Barvy stránky (mění se s tématem) */
+  --bg:#ffffff; --band:#f0f1f0; --fg:#111212; --muted:#5f5a56; --line:#e3e1df; --panel:#222323; --panel-fg:#ffffff; --accent:#968e87; --accent-fg:#ffffff;
+  --display:"Forum","Chic Societe Sans",Georgia,serif;
+  --text:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#18191a; --band:#202122; --fg:#efeeec; --muted:#a9a29c; --line:#34322f; --panel:#2a2b2c; --panel-fg:#ffffff; --accent:#a8a098; --accent-fg:#18191a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#18191a; --band:#202122; --fg:#efeeec; --muted:#a9a29c; --line:#34322f; --panel:#2a2b2c; --panel-fg:#ffffff; --accent:#a8a098; --accent-fg:#18191a; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--text);font-weight:400;font-size:16px;line-height:1.65}
+.in{max-width:1080px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+.band{background:var(--band)}
+section{padding-block:64px}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance;line-height:1.15}
+h1{font-size:clamp(40px,7vw,72px)}
+h2{font-size:clamp(30px,4.4vw,44px)}
+h3{font-size:24px}
+.kick{font-size:12px;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.lead{max-width:62ch;color:var(--muted);margin:14px 0 0}
+p{margin:0}
+.head{margin-bottom:36px}
+
+/* Hero */
+.hero{padding-block:40px 64px}
+.mark{display:flex;flex-direction:column;line-height:1;gap:6px;margin-bottom:56px}
+.mark b{font-family:var(--display);font-weight:400;font-size:30px}
+.mark span{font-size:10px;letter-spacing:.42em;text-transform:uppercase;font-weight:600}
+.mark-row{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:48px}
+.mark-row .mark{margin:0}
+.mark-row .meta{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);text-align:right}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center}
+@media (max-width:820px){.hero-grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--panel);color:var(--panel-fg);padding:36px 32px}
+.panel .kick{color:#cfcac5}
+.panel hr{border:0;border-top:1px solid rgb(255 255 255 / .5);margin:22px 0}
+.words{display:flex;flex-wrap:wrap;gap:10px 28px;font-family:var(--display);font-size:26px}
+
+/* Barvy */
+.sw-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:760px){.sw-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:420px){.sw-grid{grid-template-columns:minmax(0,1fr)}}
+.sw{display:flex;flex-direction:column;border:1px solid var(--line);background:var(--bg)}
+.chip{height:96px;border-bottom:1px solid var(--line)}
+.sw .info{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px}
+.sw .name{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.sw .name b{font-weight:700}
+.sw code{font-family:var(--text);font-size:13px;font-variant-numeric:tabular-nums;letter-spacing:.04em;background:none;border:0;color:var(--fg);cursor:pointer;padding:0}
+.sw code:hover{text-decoration:underline}
+.sw small{color:var(--muted);font-size:14px;line-height:1.45}
+.ratio{display:flex;height:22px;margin-top:28px;border:1px solid var(--line)}
+.ratio div{height:100%}
+.ratio-l{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:8px;gap:10px;flex-wrap:wrap}
+
+/* Písmo */
+.ty-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:820px){.ty-grid{grid-template-columns:minmax(0,1fr)}}
+.ty{border:1px solid var(--line);padding:22px;display:flex;flex-direction:column;gap:12px;min-width:0;background:var(--bg)}
+.ty .sample{font-size:44px;line-height:1.1;overflow-wrap:anywhere}
+.ty dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0;font-size:14px}
+.ty dt{color:var(--muted)}
+.ty dd{margin:0}
+.scale{margin-top:28px;border-top:1px solid var(--line)}
+.scale-row{display:grid;grid-template-columns:150px 120px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.scale-row span:first-child{font-size:13px;color:var(--muted)}
+.scale-row span:nth-child(2){font-size:13px;font-variant-numeric:tabular-nums}
+@media (max-width:620px){.scale-row{grid-template-columns:minmax(0,1fr) auto}.scale-row span:last-child{grid-column:1 / -1}}
+.note{border-left:2px solid var(--accent);padding:4px 0 4px 16px;color:var(--muted);max-width:70ch;margin-top:24px;font-size:15px}
+
+/* Ukázky 9:16 */
+.frames{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+@media (max-width:820px){.frames{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:460px){.frames{grid-template-columns:minmax(0,1fr)}.frames figure{max-width:300px;margin-inline:auto}}
+figure{margin:0;display:flex;flex-direction:column;gap:12px;min-width:0}
+figcaption{display:flex;flex-direction:column;gap:2px}
+figcaption b{font-weight:700}
+figcaption span{font-size:14px;color:var(--muted);line-height:1.45}
+.reel{position:relative;width:100%;max-width:100%;aspect-ratio:9/16;overflow:hidden;background:#222 center/cover no-repeat;container-type:inline-size;color:#fff}
+.reel.okno{background-image:url("img/okno.jpg")}
+.reel.studio{background-image:url("img/studio.jpg")}
+/* 1 cqw = 10,8 px v reelsku 1080 px */
+.cap{position:absolute;left:0;right:0;top:64%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:0;font-family:var(--text);font-weight:700;font-size:5.9cqw;line-height:1.28;text-align:center}
+.cap .ln{padding:.22em .5em}
+.cap em{font-family:var(--display);font-style:normal;font-weight:400;font-size:1.2em;line-height:1}
+.cap.dark .ln{background:rgb(34 35 35 / .92);color:#fff}
+.cap.light .ln{background:rgb(240 241 240 / .95);color:#222323}
+.cap.clean{font-weight:800;text-shadow:0 .04em .18em rgb(0 0 0 / .55),0 0 .5em rgb(0 0 0 / .25)}
+.cap.clean .ln{padding:.05em .3em}
+.scrim{position:absolute;inset:auto 0 0 0;height:62%;background:linear-gradient(to top,rgb(0 0 0 / .62) 0%,rgb(0 0 0 / .5) 45%,rgb(0 0 0 / 0) 100%)}
+.hook{position:absolute;left:8.5%;right:8.5%;top:13%;background:rgb(34 35 35 / .94);color:#fff;padding:5.5cqw 6cqw 6cqw}
+.hook .k{font-size:2.6cqw;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:#d9d4cf}
+.hook h4{font-family:var(--display);font-weight:400;font-size:7.6cqw;line-height:1.12;margin:2.2cqw 0 0;text-wrap:balance}
+.hook i{display:block;border-top:1px solid rgb(255 255 255 / .55);margin-top:4cqw;width:40%}
+.lower{position:absolute;left:6%;top:72%;background:rgb(240 241 240 / .96);color:#222323;padding:3.4cqw 5cqw 3.6cqw;display:flex;flex-direction:column;gap:1.4cqw}
+.lower b{font-family:var(--display);font-weight:400;font-size:6.6cqw;line-height:1}
+.lower span{font-size:2.4cqw;font-weight:600;letter-spacing:.42em;text-transform:uppercase}
+.lower small{font-size:2.8cqw;color:#5f5a56;letter-spacing:.04em}
+.endcard{position:absolute;inset:0;background:rgb(34 35 35 / .45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center}
+.endcard .card{width:78%;background:#f0f1f0;color:#222323;padding:8cqw 7cqw;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4cqw}
+.endcard .k{font-size:2.5cqw;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:#5f5a56}
+.endcard h4{font-family:var(--display);font-weight:400;font-size:7.2cqw;line-height:1.12;margin:0;text-wrap:balance}
+.endcard .btn{background:#968e87;color:#fff;font-size:2.7cqw;font-weight:600;letter-spacing:.3em;text-transform:uppercase;padding:2.6cqw 5cqw}
+.endcard small{font-size:3cqw;letter-spacing:.06em}
+.bar{position:absolute;left:0;right:0;bottom:0;height:.6cqw;background:rgb(255 255 255 / .35)}
+.bar div{height:100%;width:58%;background:#968e87}
+.zone{position:absolute;left:0;right:0;background:repeating-linear-gradient(45deg,rgb(255 70 70 / .28) 0 6px,rgb(255 70 70 / .1) 6px 12px)}
+.safe-label{position:absolute;font-size:3cqw;font-weight:700;color:#fff;text-shadow:0 1px 3px #000;left:4%;}
+
+/* Efekty a pravidla */
+.fx-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+@media (max-width:760px){.fx-grid{grid-template-columns:minmax(0,1fr)}}
+.fx{padding:20px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+.fx h3{font-size:22px}
+.fx p{color:var(--muted);font-size:15px}
+.fx .spec{font-size:13px;letter-spacing:.02em;color:var(--fg);font-variant-numeric:tabular-nums}
+.dd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:40px}
+@media (max-width:640px){.dd{grid-template-columns:minmax(0,1fr)}}
+.dd > div{border:1px solid var(--line);padding:22px;background:var(--bg)}
+.dd ul{margin:12px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.dd .kick{margin:0}
+
+/* Tón */
+.tone-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
+@media (max-width:760px){.tone-grid{grid-template-columns:minmax(0,1fr)}}
+.quote{font-family:var(--display);font-size:26px;line-height:1.3;margin-bottom:6px}
+.src{font-size:13px;color:var(--muted)}
+.qlist{display:flex;flex-direction:column;gap:22px}
+.trait{display:grid;grid-template-columns:140px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.trait b{font-weight:700}
+.trait span{color:var(--muted);font-size:15px}
+@media (max-width:460px){.trait{grid-template-columns:minmax(0,1fr);gap:2px}}
+.examples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:40px}
+@media (max-width:640px){.examples{grid-template-columns:minmax(0,1fr)}}
+.ex{background:var(--panel);color:var(--panel-fg);padding:24px}
+.ex .kick{color:#cfcac5}
+.ex ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;font-family:var(--display);font-size:21px;line-height:1.3}
+
+/* Technika + otevřené body */
+.tech{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media (max-width:760px){.tech{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tech div{border-top:1px solid var(--fg);padding-top:12px}
+.tech b{display:block;font-family:var(--display);font-weight:400;font-size:28px;line-height:1.1;font-variant-numeric:tabular-nums}
+.tech span{font-size:14px;color:var(--muted)}
+.open{margin:0;padding:0;list-style:none;counter-reset:o;display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.open li{counter-increment:o;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:18px 0;border-bottom:1px solid var(--line)}
+.open li::before{content:counter(o);font-family:var(--display);font-size:26px;line-height:1}
+.open b{display:block}
+.open span{color:var(--muted);font-size:15px}
+footer{padding-block:40px 56px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom, 0px) + 20px);transform:translateX(-50%);background:var(--panel);color:var(--panel-fg);padding:10px 18px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+code:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="in">
+    <div class="mark-row">
+      <div class="mark"><b>Lucie T.</b><span>Webdesign</span></div>
+      <div class="meta">Brand manuál pro reelska<br>Verze 1 · 27. 11. 2026</div>
+    </div>
+    <div class="hero-grid">
+      <div>
+        <p class="kick">@lucie.tomanova · lucietomanova.cz</p>
+        <h1>Reelska, která mají duši</h1>
+        <p class="lead">Podle tohoto manuálu dělám titulky a efekty do každého vašeho reelska. Vychází z webu lucietomanova.cz: minimalismus, teplé neutrální tóny, elegantní nadpisy a hodně vzduchu. Video má působit stejně klidně a kvalitně jako web.</p>
+      </div>
+      <div class="panel">
+        <p class="kick">Tři slova značky</p>
+        <div class="words"><span>Minimalismus</span><span>Elegance</span><span>Duše</span></div>
+        <hr>
+        <p>„Jsem zastánce minimalismu, ale nebráním se odvážnému designu, pokud to projekt vyžaduje.“</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BARVY ================= -->
+<section class="band">
+  <div class="in">
+    <div class="head">
+      <p class="kick">01 · Barvy</p>
+      <h2>Teplé neutrály a jedna taupe</h2>
+      <p class="lead">Šest barev přímo z webu. Žádné syté barvy: video má působit jako fotky na webu, světle a přirozeně. Klepnutím na kód ho zkopírujete.</p>
+    </div>
+    <div class="sw-grid" id="swatches"></div>
+    <div class="ratio" aria-hidden="true">
+      <div style="flex:45;background:var(--b-antracit)"></div>
+      <div style="flex:25;background:var(--b-bila)"></div>
+      <div style="flex:15;background:var(--b-svetla)"></div>
+      <div style="flex:10;background:var(--b-tepla)"></div>
+      <div style="flex:5;background:var(--b-taupe)"></div>
+    </div>
+    <div class="ratio-l"><span>Poměr v grafice reelska: převládá antracit a bílá</span><span>taupe jen jako akcent, do 5 %</span></div>
+  </div>
+</section>
+
+<!-- ================= PÍSMO ================= -->
+<section>
+  <div class="in">
+    <div class="head">
+      <p class="kick">02 · Písmo</p>
+      <h2>Elegantní nadpis, čitelný text</h2>
+      <p class="lead">Stejná dvojice jako na webu. Nadpisy a hook v ozdobném písmu, titulky v Nunito, které je čitelné i na malém displeji.</p>
+    </div>
+    <div class="ty-grid">
+      <div class="ty">
+        <p class="kick">Nadpisy, hook, výzva</p>
+        <span class="sample" style="font-family:var(--display)">Web, který má duši</span>
+        <dl><dt>Písmo</dt><dd>Chic Societe Sans (placené)</dd><dt>Náhrada</dt><dd>Forum, Google Fonts, zdarma</dd><dt>Řez</dt><dd>Regular, velká i malá písmena</dd></dl>
+      </div>
+      <div class="ty">
+        <p class="kick">Titulky</p>
+        <span class="sample" style="font-family:var(--text);font-weight:700">Přesně tohle řeší</span>
+        <dl><dt>Písmo</dt><dd>Nunito, stejné jako na webu</dd><dt>Řez</dt><dd>Bold 700, bez podkladu ExtraBold 800</dd><dt>Psaní</dt><dd>Normálně, ne VELKÝMI</dd></dl>
+      </div>
+      <div class="ty">
+        <p class="kick">Štítky a tlačítka</p>
+        <span class="sample" style="font-family:var(--text);font-weight:600;font-size:22px;letter-spacing:.32em;text-transform:uppercase;line-height:1.5">Webdesign tip</span>
+        <dl><dt>Písmo</dt><dd>Nunito SemiBold 600</dd><dt>Psaní</dt><dd>VERZÁLKY, prostrkání 0,32 em</dd><dt>Použití</dt><dd>Nad hookem, na tlačítku, jmenovka</dd></dl>
+      </div>
+    </div>
+    <div class="scale" role="table" aria-label="Velikosti písma v reelsku 1080 × 1920">
+      <div class="scale-row" role="row"><span>Hook, nadpis</span><span>82 px · Forum</span><span style="font-family:var(--display);font-size:30px">3 věci, které vašemu webu chybí</span></div>
+      <div class="scale-row" role="row"><span>Výzva na konci</span><span>78 px · Forum</span><span style="font-family:var(--display);font-size:26px">Uložte si to na později</span></div>
+      <div class="scale-row" role="row"><span>Titulek</span><span>64 px · Nunito 700</span><span style="font-weight:700;font-size:21px">Přesně tohle vám web vrátí</span></div>
+      <div class="scale-row" role="row"><span>Zvýrazněné slovo</span><span>77 px · Forum</span><span style="font-family:var(--display);font-size:24px">duši</span></div>
+      <div class="scale-row" role="row"><span>Štítek</span><span>28 px · Nunito 600</span><span style="font-weight:600;font-size:12px;letter-spacing:.32em;text-transform:uppercase">Kompletní tvorba webu</span></div>
+    </div>
+    <p class="note">Chic Societe Sans použiji, až pošlete soubor písma. Ověřte prosím, že vaše licence pokrývá i video a sociální sítě. Webová licence to často nezahrnuje. Do té doby používám Forum, které je mu tvarem nejbližší a umí všechny české znaky.</p>
+  </div>
+</section>
+
+<!-- ================= TITULKY ================= -->
+<section class="band">
+  <div class="in">
+    <div class="head">
+      <p class="kick">03 · Titulky</p>
+      <h2>Tři styly titulků</h2>
+      <p class="lead">Výchozí je antracitový blok, stejný jako bloky na webu. Klíčové slovo se nezvýrazní barvou, ale přepne do elegantního nadpisového písma. Tohle bude váš poznávací prvek.</p>
+    </div>
+    <div class="frames">
+      <figure>
+        <div class="reel studio" role="img" aria-label="Ukázka titulku v antracitovém bloku">
+          <div class="cap dark"><span class="ln">Web, který opravdu</span><span class="ln">má <em>duši</em></span></div>
+          <div class="bar"><div></div></div>
+        </div>
+        <figcaption><b>A · Antracitový blok (výchozí)</b><span>Antracit 92 %, bílé Nunito 700, ostré rohy. Funguje na každém pozadí.</span></figcaption>
+      </figure>
+      <figure>
+        <div class="reel okno" role="img" aria-label="Ukázka titulku ve světlém bloku">
+          <div class="cap light"><span class="ln">Začněte tím,</span><span class="ln">co je <em>důležité</em></span></div>
+        </div>
+        <figcaption><b>B · Světlý blok</b><span>Světle šedá 95 %, antracitový text. Pro tmavší záběry a večerní světlo.</span></figcaption>
+      </figure>
+      <figure>
+        <div class="reel okno" role="img" aria-label="Ukázka titulku bez podkladu">
+          <div class="scrim"></div>
+          <div class="cap clean"><span class="ln">Méně je</span><span class="ln">někdy <em>víc</em></span></div>
+        </div>
+        <figcaption><b>C · Bez podkladu</b><span>Bílé Nunito 800 s jemným stínem a ztmavením dole. Pro klidné, osobní záběry.</span></figcaption>
+      </figure>
+    </div>
+    <div class="dd">
+      <div><p class="kick">Pravidla titulků</p><ul>
+        <li>2–5 slov najednou, nejvýš 2 řádky.</li>
+        <li>Střed titulku ve výšce 62–66 % obrazu, mimo obličej.</li>
+        <li>Nejvýš jedno zvýrazněné slovo v titulku, a jen tam, kde nese myšlenku.</li>
+        <li>Psát normálně, s háčky a čárkami, bez emoji.</li>
+        <li>Titulek naskočí měkce: prolnutí a posun o 12 px za 0,15 s.</li>
+      </ul></div>
+      <div><p class="kick">Čemu se vyhnout</p><ul>
+        <li>Celé titulky VELKÝMI písmeny.</li>
+        <li>Žluté, neonové nebo duhové zvýraznění slov.</li>
+        <li>Skákání, třesení a „karaoke“ po jednom slově.</li>
+        <li>Kulaté bubliny a obrysy kolem písmen.</li>
+        <li>Více stylů titulků v jednom videu.</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GRAFICKÉ PRVKY ================= -->
+<section>
+  <div class="in">
+    <div class="head">
+      <p class="kick">04 · Grafické prvky</p>
+      <h2>Hook, jmenovka, výzva</h2>
+      <p class="lead">Každý prvek přebírá motiv z webu: antracitový blok s tenkou linkou z úvodu webu, logo „Lucie T. / WEBDESIGN“ a taupe tlačítka s prostrkaným písmem.</p>
+    </div>
+    <div class="frames">
+      <figure>
+        <div class="reel okno" role="img" aria-label="Ukázka hooku v úvodu reelska">
+          <div class="hook"><span class="k">Webdesign tip</span><h4>3 věci, které vašemu webu chybí</h4><i></i></div>
+        </div>
+        <figcaption><b>Hook · 0–3 s</b><span>Štítek a nadpis v antracitovém bloku nahoře, pod rozhraním Instagramu. Stejný jako úvod webu.</span></figcaption>
+      </figure>
+      <figure>
+        <div class="reel studio" role="img" aria-label="Ukázka jmenovky">
+          <div class="lower"><b>Lucie T.</b><span>Webdesign</span><small>@lucie.tomanova</small></div>
+        </div>
+        <figcaption><b>Jmenovka · 0,5–3,5 s</b><span>Kopíruje logo z webu. Hodí se do reelsek pro nové sledující, ne do každého.</span></figcaption>
+      </figure>
+      <figure>
+        <div class="reel studio" role="img" aria-label="Ukázka závěrečné výzvy">
+          <div class="endcard"><div class="card"><span class="k">Než odejdete</span><h4>Uložte si to na později</h4><span class="btn">lucietomanova.cz</span><small>@lucie.tomanova</small></div></div>
+        </div>
+        <figcaption><b>Výzva na konci · 2–3 s</b><span>Rozmazaný záběr, světlá karta, taupe tlačítko. Jedna jasná výzva.</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EFEKTY ================= -->
+<section class="band">
+  <div class="in">
+    <div class="head">
+      <p class="kick">05 · Efekty</p>
+      <h2>Klidný pohyb, žádný křik</h2>
+      <p class="lead">Efekty mají podpořit, co říkáte, ne strhávat pozornost. Když zadáte efekt mimo tento seznam, upravím ho do stejného jemného stylu.</p>
+    </div>
+    <div class="fx-grid">
+      <div class="fx"><h3>Přiblížení na klíčové větě</h3><p>Pomalý nájezd kamery, když říkáte to hlavní. Nejvýš 2–3× za video.</p><span class="spec">Zoom 100 → 106 % · 0,25 s · měkký náběh</span></div>
+      <div class="fx"><h3>Pomalý dojezd</h3><p>Celé video se nenápadně přibližuje. Oživí statický záběr.</p><span class="spec">Zoom 100 → 105 % po celé délce</span></div>
+      <div class="fx"><h3>Barevná úprava „jemný teplý“</h3><p>Světlé, vzdušné, přirozené tóny jako na fotkách z webu.</p><span class="spec">Saturace −8 % · teplota +6 · stíny +10 · kontrast −4 %</span></div>
+      <div class="fx"><h3>Přechody</h3><p>Střih, nebo krátké prolnutí. Nic se nesmýká ani neotáčí.</p><span class="spec">Prolnutí 0,2 s</span></div>
+      <div class="fx"><h3>Naskočení textu</h3><p>Hook, jmenovka a karta se objeví prolnutím a malým posunem vzhůru.</p><span class="spec">0,4 s · posun 24 px · ease-out</span></div>
+      <div class="fx"><h3>Ukazatel průběhu</h3><p>Tenká taupe linka dole ukazuje, kolik videa zbývá. Jen u delších videí.</p><span class="spec">6 px · taupe · od 30 s délky</span></div>
+      <div class="fx"><h3>Vystřižení pauz</h3><p>Odstraním dlouhé pauzy a nádechy, aby video mělo tempo.</p><span class="spec">Pauzy nad 0,4 s zkrátit na 0,15 s</span></div>
+      <div class="fx"><h3>Hudba</h3><p>Klidná akustická nebo lo-fi hudba, hlas má vždy přednost.</p><span class="spec">−20 dB pod hlasem · na konci ztlumit</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TÓN ================= -->
+<section>
+  <div class="in">
+    <div class="head">
+      <p class="kick">06 · Tón komunikace</p>
+      <h2>Jako rozhovor s kamarádkou, která tomu rozumí</h2>
+      <p class="lead">Podle textů na webu a bia na Instagramu. Píšete vřele, osobně a v první osobě, s praktickou radou a lehkostí.</p>
+    </div>
+    <div class="tone-grid">
+      <div>
+        <div class="trait"><b>Osobní</b><span>Mluvíte za sebe: „Vytvořím pro vás web, na kterém se cítíte dobře.“</span></div>
+        <div class="trait"><b>Vřelý</b><span>Povzbuzujete a zvete: „Zkusme to spolu!“, „Jdete do toho?“</span></div>
+        <div class="trait"><b>Srozumitelný</b><span>Technické věci vysvětlíte přirovnáním: „Je to jako s novým domem.“</span></div>
+        <div class="trait"><b>Klidný</b><span>Žádný tlak a křik. Kvalita a radost místo „MUSÍTE“.</span></div>
+        <div class="trait"><b>Oslovení</b><span>Na webu vykáte. V reelskách zatím také, viz otevřené body.</span></div>
+      </div>
+      <div class="qlist">
+        <div><p class="quote">„Vytvořím smysluplný web, na který je radost pohledět.“</p><p class="src">Úvod webu</p></div>
+        <div><p class="quote">„Mým cílem je vytvořit kvalitní web, který odráží váš postoj, filozofii a duši.“</p><p class="src">Sekce Poznejte mě</p></div>
+        <div><p class="quote">Vaše slova: smysluplný, kvalitní, s duší, radost, minimalistický, omrkněte, společně.</p><p class="src">Slovník značky</p></div>
+      </div>
+    </div>
+    <div class="examples">
+      <div class="ex"><p class="kick">Hooky, které sedí</p><ul>
+        <li>3 věci, které vašemu webu chybí</li>
+        <li>Než si objednáte web, připravte si tohle</li>
+        <li>Web, který má duši. Jak na to?</li>
+        <li>Chyba, kterou vidím skoro na každém webu</li>
+      </ul></div>
+      <div class="ex"><p class="kick">Výzvy na konci</p><ul>
+        <li>Uložte si to na později</li>
+        <li>Napište mi do komentáře WEB</li>
+        <li>Pošlete to kamarádce, která řeší web</li>
+        <li>Víc najdete na lucietomanova.cz</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TECHNIKA ================= -->
+<section class="band">
+  <div class="in">
+    <div class="head">
+      <p class="kick">07 · Technika</p>
+      <h2>Formát a bezpečné zóny</h2>
+      <p class="lead">Instagram přes video kreslí své ovládání. Titulky a grafiku držím mimo červené zóny.</p>
+    </div>
+    <div class="hero-grid" style="grid-template-columns:minmax(0,220px) minmax(0,1fr)">
+      <div class="reel studio" role="img" aria-label="Bezpečné zóny reelska">
+        <div class="zone" style="top:0;height:11.5%"></div><span class="safe-label" style="top:4%">220 px</span>
+        <div class="zone" style="bottom:0;height:20%"></div><span class="safe-label" style="bottom:7%">380 px</span>
+        <div class="zone" style="right:0;left:auto;width:12%;top:45%;bottom:20%"></div>
+      </div>
+      <div class="tech">
+        <div><b>1080 × 1920</b><span>px, poměr 9 : 16</span></div>
+        <div><b>30 fps</b><span>MP4, H.264, AAC zvuk</span></div>
+        <div><b>15–60 s</b><span>ideální délka reelska</span></div>
+        <div><b>130 px</b><span>pravý okraj pro tlačítka</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= OTEVŘENÉ BODY ================= -->
+<section>
+  <div class="in">
+    <div class="head">
+      <p class="kick">08 · Otevřené body</p>
+      <h2>Co ještě potřebuji od vás</h2>
+    </div>
+    <ol class="open">
+      <li><div><b>Soubor písma Chic Societe Sans</b><span>A potvrzení, že licence dovoluje použití ve videu. Pak nahradím Forum.</span></div></li>
+      <li><div><b>Tykat, nebo vykat?</b><span>Web vyká. Na Instagramu se často tyká. Rozhodněte a sjednotím hooky i výzvy.</span></div></li>
+      <li><div><b>Ukázka vašich reelsek</b><span>Instagram mi bez přihlášení obrázky neukáže. 2–3 screenshoty reelsek, které se vám líbí, mi pomůžou doladit styl.</span></div></li>
+      <li><div><b>Výchozí styl titulků</b><span>Navrhuji A, antracitový blok. Pokud se vám víc líbí B nebo C, přepnu výchozí.</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<footer><div class="in"><span>Lucie T. · Webdesign</span><span>Zdroj: lucietomanova.cz, @lucie.tomanova</span></div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  const COLORS = [
+    ["Antracit","#222323","Hlavní barva. Titulkový blok, hook, ztmavení."],
+    ["Bílá","#FFFFFF","Text na antracitu a na videu."],
+    ["Světle šedá","#F0F1F0","Světlý titulek, jmenovka, závěrečná karta."],
+    ["Teplá šedá","#E3E1DF","Jemné linky a plochy, přechody."],
+    ["Taupe","#968E87","Akcent: tlačítko, ukazatel průběhu. Jen velký text."],
+    ["Černá","#000000","Drobný text na světlé ploše."]
+  ];
+  const box = document.getElementById("swatches");
+  const toast = document.getElementById("toast");
+  let tt;
+  const show = (msg) => { toast.textContent = msg; toast.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove("on"), 1600); };
+  COLORS.forEach(([name, hex, role], i) => {
+    const el = document.createElement("div"); el.className = "sw";
+    const chip = document.createElement("div"); chip.className = "chip"; chip.style.background = hex;
+    const info = document.createElement("div"); info.className = "info";
+    const row = document.createElement("div"); row.className = "name";
+    const b = document.createElement("b"); b.textContent = name;
+    const code = document.createElement("code"); code.textContent = hex; code.tabIndex = 0; code.id = "hex" + i; code.setAttribute("role","button"); code.setAttribute("aria-label", "Zkopírovat " + hex);
+    const copy = async () => {
+      try { await navigator.clipboard.writeText(hex); show("Zkopírováno " + hex); }
+      catch(e){ const r = document.createRange(); r.selectNodeContents(code); const s = getSelection(); s.removeAllRanges(); s.addRange(r); show("Kód je označený, zkopírujte ho"); }
+    };
+    code.addEventListener("click", copy);
+    code.addEventListener("keydown", (e) => { if(e.key === "Enter" || e.key === " "){ e.preventDefault(); copy(); } });
+    const small = document.createElement("small"); small.textContent = role;
+    row.append(b, code); info.append(row, small); el.append(chip, info); box.appendChild(el);
+  });
+})();
+</script>
