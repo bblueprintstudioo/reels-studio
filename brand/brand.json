@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "updated": "2026-11-27",
   "source": "lucietomanova.cz (computed styles), Instagram bio @lucie.tomanova",
   "identity": {
@@ -63,10 +63,10 @@
       "uppercase": true,
       "letterSpacingEm": 0.32
     },
-    "script": {
-      "family": "Send Flowers",
-      "source": "Google Fonts",
-      "use": "jedno slovo v nadpisu coveru + podtitulek"
+    "displayItalic": {
+      "family": "Forum",
+      "style": "italic (syntetická, Forum nemá vlastní kurzívu)",
+      "use": "klíčové slovo v nadpisu coveru + podtitulek 58 px"
     }
   },
   "typeScalePx": {
@@ -251,14 +251,17 @@
     },
     "structure": [
       "štítek Nunito 600 verzálky 30 px",
-      "nadpis Forum 150–190 px, 2–3 řádky, max 6 slov",
-      "jedno slovo Send Flowers",
-      "podtitulek Send Flowers 66 px (nepovinný)",
+      "nadpis Forum 134–190 px, 2–3 řádky, max 6 slov",
+      "jedno klíčové slovo Forum kurzívou",
+      "podtitulek Forum kurzívou 58 px (nepovinný)",
       "handle @LUCIE.TOMANOVA y=1592"
     ],
     "template": "covers/cover.html",
     "render": "node covers/render.js covers.json out/",
-    "accentVino": "accent:\"vino\" – jen prodejní a důležité covery, max každý 4.–5."
+    "accentVino": "accent:\"vino\" – jen prodejní a důležité covery, max každý 4.–5.",
+    "rejected": [
+      "ručně psané písmo (Send Flowers) – nelíbí se"
+    ]
   },
   "direction": "Nový, profesionálnější styl; nenavazovat na dosavadní reelska ve feedu."
 }
