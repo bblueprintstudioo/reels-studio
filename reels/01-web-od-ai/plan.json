@@ -1,0 +1,2121 @@
+{
+ "keep": [
+  [
+   0.31,
+   28.759999999999998
+  ],
+  [
+   29.15,
+   34.18
+  ],
+  [
+   34.809999999999995,
+   44.62
+  ],
+  [
+   44.949999999999996,
+   73.98
+  ],
+  [
+   74.65,
+   87.9
+  ],
+  [
+   88.21000000000001,
+   92.48
+  ],
+  [
+   94.53,
+   124.4
+  ],
+  [
+   124.97,
+   127.6
+  ]
+ ],
+ "total": 122.34,
+ "captions": [
+  {
+   "s": 0.12,
+   "e": 0.94,
+   "words": [
+    {
+     "w": "Přišla",
+     "emph": false
+    },
+    {
+     "w": "za",
+     "emph": false
+    },
+    {
+     "w": "mnou",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 0.94,
+   "e": 2.1,
+   "words": [
+    {
+     "w": "klientka,",
+     "emph": false
+    },
+    {
+     "w": "že",
+     "emph": false
+    },
+    {
+     "w": "jim",
+     "emph": false
+    },
+    {
+     "w": "web",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 2.1,
+   "e": 2.86,
+   "words": [
+    {
+     "w": "někdo",
+     "emph": false
+    },
+    {
+     "w": "vytvořil",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 2.86,
+   "e": 3.8,
+   "words": [
+    {
+     "w": "kompletně",
+     "emph": false
+    },
+    {
+     "w": "v",
+     "emph": false
+    },
+    {
+     "w": "AI,",
+     "emph": true
+    }
+   ]
+  },
+  {
+   "s": 3.8,
+   "e": 4.3,
+   "words": [
+    {
+     "w": "což",
+     "emph": false
+    },
+    {
+     "w": "by",
+     "emph": false
+    },
+    {
+     "w": "bylo",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 4.3,
+   "e": 5.14,
+   "words": [
+    {
+     "w": "v",
+     "emph": false
+    },
+    {
+     "w": "pohodě.",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 5.14,
+   "e": 6.48,
+   "words": [
+    {
+     "w": "Jenomže",
+     "emph": false
+    },
+    {
+     "w": "ten",
+     "emph": false
+    },
+    {
+     "w": "web",
+     "emph": false
+    },
+    {
+     "w": "vůbec",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 6.48,
+   "e": 7.06,
+   "words": [
+    {
+     "w": "nesplňoval",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 7.06,
+   "e": 7.68,
+   "words": [
+    {
+     "w": "ty",
+     "emph": false
+    },
+    {
+     "w": "požadavky,",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 7.68,
+   "e": 8.2,
+   "words": [
+    {
+     "w": "co",
+     "emph": false
+    },
+    {
+     "w": "chtěli,",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 8.2,
+   "e": 9.96,
+   "words": [
+    {
+     "w": "což",
+     "emph": false
+    },
+    {
+     "w": "zjistili",
+     "emph": false
+    },
+    {
+     "w": "až",
+     "emph": false
+    },
+    {
+     "w": "časem",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 9.96,
+   "e": 10.82,
+   "words": [
+    {
+     "w": "samozřejmě.",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 10.82,
+   "e": 11.72,
+   "words": [
+    {
+     "w": "Nepřinášel",
+     "emph": false
+    },
+    {
+     "w": "jim",
+     "emph": false
+    },
+    {
+     "w": "žádné",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 11.72,
+   "e": 12.64,
+   "words": [
+    {
+     "w": "výsledky,",
+     "emph": true
+    },
+    {
+     "w": "nebyl",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 12.64,
+   "e": 14.02,
+   "words": [
+    {
+     "w": "designově",
+     "emph": false
+    },
+    {
+     "w": "vyhovující,",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 14.02,
+   "e": 15.68,
+   "words": [
+    {
+     "w": "textově",
+     "emph": false
+    },
+    {
+     "w": "nedával",
+     "emph": false
+    },
+    {
+     "w": "vůbec",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 15.68,
+   "e": 16.96,
+   "words": [
+    {
+     "w": "smysl,",
+     "emph": true
+    },
+    {
+     "w": "texty",
+     "emph": false
+    },
+    {
+     "w": "na",
+     "emph": false
+    },
+    {
+     "w": "sebe",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 16.96,
+   "e": 18.04,
+   "words": [
+    {
+     "w": "nenavazovaly,",
+     "emph": false
+    },
+    {
+     "w": "všude",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 18.04,
+   "e": 18.94,
+   "words": [
+    {
+     "w": "samá",
+     "emph": false
+    },
+    {
+     "w": "pomlčka,",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 18.94,
+   "e": 21.42,
+   "words": [
+    {
+     "w": "zkrátka",
+     "emph": false
+    },
+    {
+     "w": "působil",
+     "emph": false
+    },
+    {
+     "w": "hrozně",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 21.42,
+   "e": 22.3,
+   "words": [
+    {
+     "w": "strojově,",
+     "emph": true
+    },
+    {
+     "w": "nebyl",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 22.3,
+   "e": 23.26,
+   "words": [
+    {
+     "w": "osobní,",
+     "emph": false
+    },
+    {
+     "w": "nebyla",
+     "emph": false
+    },
+    {
+     "w": "tam",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 23.26,
+   "e": 24.2,
+   "words": [
+    {
+     "w": "vůbec",
+     "emph": false
+    },
+    {
+     "w": "žádná",
+     "emph": false
+    },
+    {
+     "w": "přidaná",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 24.2,
+   "e": 25.42,
+   "words": [
+    {
+     "w": "hodnota,",
+     "emph": false
+    },
+    {
+     "w": "nebyla",
+     "emph": false
+    },
+    {
+     "w": "tam",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 25.42,
+   "e": 26.4,
+   "words": [
+    {
+     "w": "žádná",
+     "emph": false
+    },
+    {
+     "w": "autenticita.",
+     "emph": true
+    }
+   ]
+  },
+  {
+   "s": 26.4,
+   "e": 27.52,
+   "words": [
+    {
+     "w": "Tak",
+     "emph": false
+    },
+    {
+     "w": "jsem",
+     "emph": false
+    },
+    {
+     "w": "si",
+     "emph": false
+    },
+    {
+     "w": "ho",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 27.52,
+   "e": 28.45,
+   "words": [
+    {
+     "w": "vzala",
+     "emph": false
+    },
+    {
+     "w": "do",
+     "emph": false
+    },
+    {
+     "w": "parády.",
+     "emph": true
+    }
+   ]
+  },
+  {
+   "s": 28.55,
+   "e": 29.97,
+   "words": [
+    {
+     "w": "Já",
+     "emph": false
+    },
+    {
+     "w": "samozřejmě",
+     "emph": false
+    },
+    {
+     "w": "celý",
+     "emph": false
+    },
+    {
+     "w": "web",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 29.97,
+   "e": 31.27,
+   "words": [
+    {
+     "w": "taky",
+     "emph": false
+    },
+    {
+     "w": "tvořím",
+     "emph": false
+    },
+    {
+     "w": "pomocí",
+     "emph": false
+    },
+    {
+     "w": "AI,",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 31.27,
+   "e": 31.79,
+   "words": [
+    {
+     "w": "ale",
+     "emph": false
+    },
+    {
+     "w": "jdu",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 31.79,
+   "e": 32.73,
+   "words": [
+    {
+     "w": "na",
+     "emph": false
+    },
+    {
+     "w": "to",
+     "emph": false
+    },
+    {
+     "w": "trošku",
+     "emph": false
+    },
+    {
+     "w": "jinak,",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 32.73,
+   "e": 33.48,
+   "words": [
+    {
+     "w": "chytře.",
+     "emph": true
+    }
+   ]
+  },
+  {
+   "s": 33.58,
+   "e": 34.42,
+   "words": [
+    {
+     "w": "Rozhodně",
+     "emph": false
+    },
+    {
+     "w": "nesedím",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 34.42,
+   "e": 35.56,
+   "words": [
+    {
+     "w": "u",
+     "emph": false
+    },
+    {
+     "w": "počítače",
+     "emph": false
+    },
+    {
+     "w": "a",
+     "emph": false
+    },
+    {
+     "w": "neklikám",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 35.56,
+   "e": 36.62,
+   "words": [
+    {
+     "w": "prvek",
+     "emph": false
+    },
+    {
+     "w": "po",
+     "emph": false
+    },
+    {
+     "w": "prvku.",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 36.62,
+   "e": 37.9,
+   "words": [
+    {
+     "w": "Design",
+     "emph": false
+    },
+    {
+     "w": "mi",
+     "emph": false
+    },
+    {
+     "w": "celý",
+     "emph": false
+    },
+    {
+     "w": "vytvoří",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 37.9,
+   "e": 39.14,
+   "words": [
+    {
+     "w": "AI,",
+     "emph": false
+    },
+    {
+     "w": "já",
+     "emph": false
+    },
+    {
+     "w": "jsem",
+     "emph": false
+    },
+    {
+     "w": "pouze",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 39.14,
+   "e": 41.02,
+   "words": [
+    {
+     "w": "iniciátor,",
+     "emph": false
+    },
+    {
+     "w": "moderátor,",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 41.02,
+   "e": 42.58,
+   "words": [
+    {
+     "w": "orchestrátor,",
+     "emph": true
+    },
+    {
+     "w": "nazvěte",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 42.58,
+   "e": 43.39,
+   "words": [
+    {
+     "w": "to,",
+     "emph": false
+    },
+    {
+     "w": "jak",
+     "emph": false
+    },
+    {
+     "w": "chcete.",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 43.39,
+   "e": 44.55,
+   "words": [
+    {
+     "w": "Texty",
+     "emph": false
+    },
+    {
+     "w": "dala",
+     "emph": false
+    },
+    {
+     "w": "dohromady",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 44.55,
+   "e": 45.59,
+   "words": [
+    {
+     "w": "klientka,",
+     "emph": false
+    },
+    {
+     "w": "aby",
+     "emph": false
+    },
+    {
+     "w": "působily",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 45.59,
+   "e": 46.69,
+   "words": [
+    {
+     "w": "autenticky,",
+     "emph": true
+    },
+    {
+     "w": "já",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 46.69,
+   "e": 47.25,
+   "words": [
+    {
+     "w": "jsem",
+     "emph": false
+    },
+    {
+     "w": "je",
+     "emph": false
+    },
+    {
+     "w": "s",
+     "emph": false
+    },
+    {
+     "w": "AI",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 47.25,
+   "e": 48.11,
+   "words": [
+    {
+     "w": "jenom",
+     "emph": false
+    },
+    {
+     "w": "upravila,",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 48.11,
+   "e": 49.25,
+   "words": [
+    {
+     "w": "klientka",
+     "emph": false
+    },
+    {
+     "w": "mi",
+     "emph": false
+    },
+    {
+     "w": "dodala",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 49.25,
+   "e": 51.05,
+   "words": [
+    {
+     "w": "složku",
+     "emph": false
+    },
+    {
+     "w": "s",
+     "emph": false
+    },
+    {
+     "w": "fotkama,",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 51.05,
+   "e": 51.95,
+   "words": [
+    {
+     "w": "kde",
+     "emph": false
+    },
+    {
+     "w": "byly",
+     "emph": false
+    },
+    {
+     "w": "samozřejmě",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 51.95,
+   "e": 53.21,
+   "words": [
+    {
+     "w": "tisíce",
+     "emph": true
+    },
+    {
+     "w": "fotek.",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 53.21,
+   "e": 54.25,
+   "words": [
+    {
+     "w": "Jen",
+     "emph": false
+    },
+    {
+     "w": "si",
+     "emph": false
+    },
+    {
+     "w": "představte,",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 54.25,
+   "e": 55.05,
+   "words": [
+    {
+     "w": "že",
+     "emph": false
+    },
+    {
+     "w": "procházím",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 55.05,
+   "e": 55.61,
+   "words": [
+    {
+     "w": "těma",
+     "emph": false
+    },
+    {
+     "w": "fotkama.",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 55.61,
+   "e": 57.03,
+   "words": [
+    {
+     "w": "Mě",
+     "emph": false
+    },
+    {
+     "w": "polilo",
+     "emph": false
+    },
+    {
+     "w": "horko.",
+     "emph": true
+    }
+   ]
+  },
+  {
+   "s": 57.03,
+   "e": 58.17,
+   "words": [
+    {
+     "w": "I",
+     "emph": false
+    },
+    {
+     "w": "tohle",
+     "emph": false
+    },
+    {
+     "w": "samozřejmě",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 58.17,
+   "e": 58.63,
+   "words": [
+    {
+     "w": "je",
+     "emph": false
+    },
+    {
+     "w": "část,",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 58.63,
+   "e": 59.41,
+   "words": [
+    {
+     "w": "se",
+     "emph": false
+    },
+    {
+     "w": "kterou",
+     "emph": false
+    },
+    {
+     "w": "mi",
+     "emph": false
+    },
+    {
+     "w": "pomohla",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 59.41,
+   "e": 59.89,
+   "words": [
+    {
+     "w": "AI.",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 59.89,
+   "e": 61.29,
+   "words": [
+    {
+     "w": "Za",
+     "emph": false
+    },
+    {
+     "w": "pomocí",
+     "emph": false
+    },
+    {
+     "w": "přesných",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 61.29,
+   "e": 62.21,
+   "words": [
+    {
+     "w": "instrukcí",
+     "emph": true
+    },
+    {
+     "w": "vybrala",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 62.21,
+   "e": 62.79,
+   "words": [
+    {
+     "w": "ty",
+     "emph": false
+    },
+    {
+     "w": "fotky,",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 62.79,
+   "e": 63.41,
+   "words": [
+    {
+     "w": "které",
+     "emph": false
+    },
+    {
+     "w": "potřebuji",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 63.41,
+   "e": 64.11,
+   "words": [
+    {
+     "w": "do",
+     "emph": false
+    },
+    {
+     "w": "jaké",
+     "emph": false
+    },
+    {
+     "w": "části",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 64.11,
+   "e": 64.81,
+   "words": [
+    {
+     "w": "a",
+     "emph": false
+    },
+    {
+     "w": "já",
+     "emph": false
+    },
+    {
+     "w": "jsem",
+     "emph": false
+    },
+    {
+     "w": "vůbec",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 64.81,
+   "e": 66.11,
+   "words": [
+    {
+     "w": "nemusela",
+     "emph": false
+    },
+    {
+     "w": "vidět",
+     "emph": false
+    },
+    {
+     "w": "celou",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 66.11,
+   "e": 67.17,
+   "words": [
+    {
+     "w": "tu",
+     "emph": false
+    },
+    {
+     "w": "složku",
+     "emph": false
+    },
+    {
+     "w": "těch",
+     "emph": false
+    },
+    {
+     "w": "fotek.",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 67.17,
+   "e": 68.75,
+   "words": [
+    {
+     "w": "Já",
+     "emph": false
+    },
+    {
+     "w": "jenom",
+     "emph": false
+    },
+    {
+     "w": "zase",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 68.75,
+   "e": 70.73,
+   "words": [
+    {
+     "w": "moderuju,",
+     "emph": true
+    },
+    {
+     "w": "kontroluju.",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 70.73,
+   "e": 72.32,
+   "words": [
+    {
+     "w": "Co",
+     "emph": false
+    },
+    {
+     "w": "z",
+     "emph": false
+    },
+    {
+     "w": "toho",
+     "emph": false
+    },
+    {
+     "w": "plyne?",
+     "emph": true
+    }
+   ]
+  },
+  {
+   "s": 72.42,
+   "e": 73.54,
+   "words": [
+    {
+     "w": "Ne",
+     "emph": false
+    },
+    {
+     "w": "každý",
+     "emph": false
+    },
+    {
+     "w": "výsledek",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 73.54,
+   "e": 74.64,
+   "words": [
+    {
+     "w": "od",
+     "emph": false
+    },
+    {
+     "w": "AI",
+     "emph": false
+    },
+    {
+     "w": "je",
+     "emph": false
+    },
+    {
+     "w": "stoprocentně",
+     "emph": true
+    }
+   ]
+  },
+  {
+   "s": 74.64,
+   "e": 75.76,
+   "words": [
+    {
+     "w": "ten",
+     "emph": false
+    },
+    {
+     "w": "správný,",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 75.76,
+   "e": 76.58,
+   "words": [
+    {
+     "w": "ale",
+     "emph": false
+    },
+    {
+     "w": "určitě",
+     "emph": false
+    },
+    {
+     "w": "by",
+     "emph": false
+    },
+    {
+     "w": "bylo",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 76.58,
+   "e": 77.64,
+   "words": [
+    {
+     "w": "hloupé",
+     "emph": true
+    },
+    {
+     "w": "v",
+     "emph": false
+    },
+    {
+     "w": "dnešní",
+     "emph": false
+    },
+    {
+     "w": "době",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 77.64,
+   "e": 79.06,
+   "words": [
+    {
+     "w": "AI",
+     "emph": false
+    },
+    {
+     "w": "vůbec",
+     "emph": false
+    },
+    {
+     "w": "nepoužívat.",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 79.06,
+   "e": 80.36,
+   "words": [
+    {
+     "w": "Já",
+     "emph": false
+    },
+    {
+     "w": "ho",
+     "emph": false
+    },
+    {
+     "w": "používám",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 80.36,
+   "e": 81.42,
+   "words": [
+    {
+     "w": "jako",
+     "emph": false
+    },
+    {
+     "w": "pomocnou",
+     "emph": false
+    },
+    {
+     "w": "ruku",
+     "emph": true
+    }
+   ]
+  },
+  {
+   "s": 81.42,
+   "e": 82.34,
+   "words": [
+    {
+     "w": "a",
+     "emph": false
+    },
+    {
+     "w": "dokonce",
+     "emph": false
+    },
+    {
+     "w": "se",
+     "emph": false
+    },
+    {
+     "w": "troufám",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 82.34,
+   "e": 82.76,
+   "words": [
+    {
+     "w": "tvrdit,",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 82.76,
+   "e": 83.78,
+   "words": [
+    {
+     "w": "že",
+     "emph": false
+    },
+    {
+     "w": "to",
+     "emph": false
+    },
+    {
+     "w": "je",
+     "emph": false
+    },
+    {
+     "w": "nezbytný",
+     "emph": true
+    }
+   ]
+  },
+  {
+   "s": 83.78,
+   "e": 84.14,
+   "words": [
+    {
+     "w": "k",
+     "emph": false
+    },
+    {
+     "w": "tomu,",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 84.14,
+   "e": 85.08,
+   "words": [
+    {
+     "w": "aby",
+     "emph": false
+    },
+    {
+     "w": "se",
+     "emph": false
+    },
+    {
+     "w": "člověk",
+     "emph": false
+    },
+    {
+     "w": "posouval",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 85.08,
+   "e": 85.67,
+   "words": [
+    {
+     "w": "dál.",
+     "emph": true
+    }
+   ]
+  },
+  {
+   "s": 85.67,
+   "e": 87.05,
+   "words": [
+    {
+     "w": "Díky",
+     "emph": false
+    },
+    {
+     "w": "tomu",
+     "emph": false
+    },
+    {
+     "w": "na",
+     "emph": false
+    },
+    {
+     "w": "webu",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 87.05,
+   "e": 88.25,
+   "words": [
+    {
+     "w": "nestrávím",
+     "emph": false
+    },
+    {
+     "w": "30",
+     "emph": false
+    },
+    {
+     "w": "hodin,",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 88.25,
+   "e": 89.27,
+   "words": [
+    {
+     "w": "ale",
+     "emph": false
+    },
+    {
+     "w": "třeba",
+     "emph": false
+    },
+    {
+     "w": "jenom",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 89.27,
+   "e": 89.84,
+   "words": [
+    {
+     "w": "třetinu.",
+     "emph": true
+    }
+   ]
+  },
+  {
+   "s": 89.94,
+   "e": 91.48,
+   "words": [
+    {
+     "w": "Ale",
+     "emph": false
+    },
+    {
+     "w": "je",
+     "emph": false
+    },
+    {
+     "w": "nutno",
+     "emph": false
+    },
+    {
+     "w": "taky",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 91.48,
+   "e": 91.84,
+   "words": [
+    {
+     "w": "říct,",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 91.84,
+   "e": 92.54,
+   "words": [
+    {
+     "w": "že",
+     "emph": false
+    },
+    {
+     "w": "je",
+     "emph": false
+    },
+    {
+     "w": "to",
+     "emph": false
+    },
+    {
+     "w": "potom",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 92.54,
+   "e": 93.52,
+   "words": [
+    {
+     "w": "win-win",
+     "emph": true
+    },
+    {
+     "w": "pro",
+     "emph": false
+    },
+    {
+     "w": "všechny,",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 93.52,
+   "e": 94.42,
+   "words": [
+    {
+     "w": "protože",
+     "emph": false
+    },
+    {
+     "w": "na",
+     "emph": false
+    },
+    {
+     "w": "jedné",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 94.42,
+   "e": 95.28,
+   "words": [
+    {
+     "w": "straně",
+     "emph": false
+    },
+    {
+     "w": "klientka",
+     "emph": false
+    },
+    {
+     "w": "má",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 95.28,
+   "e": 95.84,
+   "words": [
+    {
+     "w": "někoho,",
+     "emph": false
+    },
+    {
+     "w": "na",
+     "emph": false
+    },
+    {
+     "w": "koho",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 95.84,
+   "e": 96.64,
+   "words": [
+    {
+     "w": "se",
+     "emph": false
+    },
+    {
+     "w": "může",
+     "emph": false
+    },
+    {
+     "w": "obrátit",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 96.64,
+   "e": 98.26,
+   "words": [
+    {
+     "w": "a",
+     "emph": false
+    },
+    {
+     "w": "pořád",
+     "emph": false
+    },
+    {
+     "w": "to",
+     "emph": false
+    },
+    {
+     "w": "komunikuje",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 98.26,
+   "e": 99.4,
+   "words": [
+    {
+     "w": "s",
+     "emph": false
+    },
+    {
+     "w": "člověkem",
+     "emph": true
+    },
+    {
+     "w": "a",
+     "emph": false
+    },
+    {
+     "w": "ne",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 99.4,
+   "e": 99.92,
+   "words": [
+    {
+     "w": "s",
+     "emph": false
+    },
+    {
+     "w": "AI,",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 99.92,
+   "e": 101.22,
+   "words": [
+    {
+     "w": "i",
+     "emph": false
+    },
+    {
+     "w": "když",
+     "emph": false
+    },
+    {
+     "w": "třeba",
+     "emph": false
+    },
+    {
+     "w": "někteří",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 101.22,
+   "e": 101.86,
+   "words": [
+    {
+     "w": "lidi",
+     "emph": false
+    },
+    {
+     "w": "jsou",
+     "emph": false
+    },
+    {
+     "w": "ještě",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 101.86,
+   "e": 103.28,
+   "words": [
+    {
+     "w": "k",
+     "emph": false
+    },
+    {
+     "w": "AI",
+     "emph": false
+    },
+    {
+     "w": "trošku",
+     "emph": false
+    },
+    {
+     "w": "skeptiční",
+     "emph": true
+    }
+   ]
+  },
+  {
+   "s": 103.28,
+   "e": 104.68,
+   "words": [
+    {
+     "w": "nebo",
+     "emph": false
+    },
+    {
+     "w": "nemají",
+     "emph": false
+    },
+    {
+     "w": "ten",
+     "emph": false
+    },
+    {
+     "w": "čas",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 104.68,
+   "e": 106.72,
+   "words": [
+    {
+     "w": "a",
+     "emph": false
+    },
+    {
+     "w": "energii",
+     "emph": false
+    },
+    {
+     "w": "se",
+     "emph": false
+    },
+    {
+     "w": "prodírat",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 106.72,
+   "e": 107.88,
+   "words": [
+    {
+     "w": "různýma",
+     "emph": false
+    },
+    {
+     "w": "nástrojima,",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 107.88,
+   "e": 108.62,
+   "words": [
+    {
+     "w": "které",
+     "emph": false
+    },
+    {
+     "w": "jsou",
+     "emph": false
+    },
+    {
+     "w": "aktuálně",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 108.62,
+   "e": 109.2,
+   "words": [
+    {
+     "w": "k",
+     "emph": false
+    },
+    {
+     "w": "dispozici.",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 109.2,
+   "e": 111.74,
+   "words": [
+    {
+     "w": "A",
+     "emph": false
+    },
+    {
+     "w": "na",
+     "emph": false
+    },
+    {
+     "w": "druhé",
+     "emph": false
+    },
+    {
+     "w": "straně",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 111.74,
+   "e": 112.34,
+   "words": [
+    {
+     "w": "pro",
+     "emph": false
+    },
+    {
+     "w": "mě",
+     "emph": false
+    },
+    {
+     "w": "AI",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 112.34,
+   "e": 113.6,
+   "words": [
+    {
+     "w": "je",
+     "emph": false
+    },
+    {
+     "w": "můj",
+     "emph": false
+    },
+    {
+     "w": "pomocník,",
+     "emph": true
+    }
+   ]
+  },
+  {
+   "s": 113.6,
+   "e": 115.1,
+   "words": [
+    {
+     "w": "je",
+     "emph": false
+    },
+    {
+     "w": "to",
+     "emph": false
+    },
+    {
+     "w": "můj",
+     "emph": false
+    },
+    {
+     "w": "zaměstnanec,",
+     "emph": true
+    }
+   ]
+  },
+  {
+   "s": 115.1,
+   "e": 116.94,
+   "words": [
+    {
+     "w": "je",
+     "emph": false
+    },
+    {
+     "w": "to",
+     "emph": false
+    },
+    {
+     "w": "moje",
+     "emph": false
+    },
+    {
+     "w": "pravá",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 116.94,
+   "e": 118.32,
+   "words": [
+    {
+     "w": "ruka",
+     "emph": true
+    },
+    {
+     "w": "a",
+     "emph": false
+    },
+    {
+     "w": "pomůže",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 118.32,
+   "e": 118.92,
+   "words": [
+    {
+     "w": "mi",
+     "emph": false
+    },
+    {
+     "w": "zvýšit",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 118.92,
+   "e": 119.71,
+   "words": [
+    {
+     "w": "moji",
+     "emph": false
+    },
+    {
+     "w": "hodinovku.",
+     "emph": true
+    }
+   ]
+  },
+  {
+   "s": 119.81,
+   "e": 121.03,
+   "words": [
+    {
+     "w": "Brzo",
+     "emph": false
+    },
+    {
+     "w": "vám",
+     "emph": false
+    },
+    {
+     "w": "ukážu,",
+     "emph": true
+    }
+   ]
+  },
+  {
+   "s": 121.03,
+   "e": 121.63,
+   "words": [
+    {
+     "w": "o",
+     "emph": false
+    },
+    {
+     "w": "jaký",
+     "emph": false
+    },
+    {
+     "w": "web",
+     "emph": false
+    }
+   ]
+  },
+  {
+   "s": 121.63,
+   "e": 122.24,
+   "words": [
+    {
+     "w": "se",
+     "emph": false
+    },
+    {
+     "w": "jedná.",
+     "emph": false
+    }
+   ]
+  }
+ ],
+ "zooms": [
+  [
+   26.4,
+   28.44
+  ],
+  [
+   67.17,
+   72.29
+  ],
+  [
+   85.67,
+   89.81
+  ],
+  [
+   117.24,
+   119.71
+  ]
+ ],
+ "labels": [
+  [
+   28.55,
+   "Jak to dělám já"
+  ],
+  [
+   72.42,
+   "AI jako pomocná ruka"
+  ],
+  [
+   89.94,
+   "Win-win pro obě strany"
+  ]
+ ],
+ "zoomSrc": [
+  [
+   26.71,
+   28.75
+  ],
+  [
+   68.83,
+   73.95
+  ],
+  [
+   88.31,
+   92.45
+  ],
+  [
+   121.93,
+   124.4
+  ]
+ ]
+}

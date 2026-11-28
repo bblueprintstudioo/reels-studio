@@ -1,0 +1,50 @@
+import json
+words=json.load(open('words.json'))
+# --- captions
+caps=[]; cur=[]
+def flush():
+    global cur
+    if cur: caps.append(cur); cur=[]
+CLING={'v','u','s','k','a','i','o','z','na','do','že','to','je','se','si','mi','ten','ty','tu','by','jak','aby','pro','od','jsem','můj','moje','moji','těch','těma','co','kde','ale','nebo','jako','když'}
+for i,w in enumerate(words):
+    chars=sum(len(x['w'])+1 for x in cur)
+    if cur and (len(cur)>=4 or chars+len(w['w'])>22 or (w['emph'] and any(x['emph'] for x in cur))):
+        carry=[]
+        while len(cur)>1 and cur[-1]['w'].lower() in CLING: carry.insert(0,cur.pop())
+        flush(); cur=carry
+    cur.append(w)
+    if w['w'][-1] in '.?!': flush()
+    elif w['w'][-1] in ',;:' and len(cur)>=2: flush()
+    elif i+1<len(words) and words[i+1]['s']-w['e']>0.45: flush()
+flush()
+C=[]
+for k,c in enumerate(caps):
+    s=c[0]['s']; e=c[-1]['e']
+    nxt=caps[k+1][0]['s'] if k+1<len(caps) else None
+    e = nxt if (nxt is not None and nxt-e<0.6) else e+0.25
+    C.append({"s":s,"e":e,"words":[{"w":x['w'],"emph":x['emph']} for x in c]})
+# --- keep intervals (source time)
+keep=[]; start=max(0,words[0]['s']-0.12)
+for a,b in zip(words,words[1:]):
+    if b['s']-a['e']>0.5:
+        keep.append([start,a['e']+0.15]); start=b['s']-0.1
+keep.append([start,words[-1]['e']+0.35])
+def m(t):
+    o=0
+    for a,b in keep:
+        if t<a: return o
+        if t<=b: return o+(t-a)
+        o+=b-a
+    return o
+total=sum(b-a for a,b in keep)
+for c in C: c['s']=round(m(c['s']),3); c['e']=round(m(c['e']),3)
+# zooms: (source start, source end) -> section ends
+Z=[(26.71,28.75),(68.83,73.95),(88.31,92.45),(121.93,124.4)]
+zooms=[[round(m(a),3),round(m(b),3)] for a,b in Z]
+# section labels at section start
+labels=[[round(m(29.25),3),"Jak to dělám já"],[round(m(74.75),3),"AI jako pomocná ruka"],[round(m(94.63),3),"Win-win pro obě strany"]]
+plan={"keep":keep,"total":total,"captions":C,"zooms":zooms,"labels":labels,"zoomSrc":Z}
+json.dump(plan,open('plan.json','w'),ensure_ascii=False,indent=1)
+print('cuts',len(keep)-1,'total',round(total,2))
+for c in C: print(f"{c['s']:7.2f}-{c['e']:7.2f} "+' '.join(('*'+w['w']+'*') if w['emph'] else w['w'] for w in c['words']))
+print(zooms, labels)
