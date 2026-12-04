@@ -16,6 +16,8 @@ if not c.get("title"):
     print("cover bez nadpisu, přeskočeno")
     sys.exit(0)
 c.setdefault("variant", "foto")
+if c["variant"] != "foto":
+    c.pop("textY", None)   # světlý má pevné rozložení (text nahoře, fotka dole), tmavý text uprostřed
 want_photo = c.pop("photo", None)
 frame = c.pop("frameAt", None)
 if c["variant"] in ("foto", "svetly"):

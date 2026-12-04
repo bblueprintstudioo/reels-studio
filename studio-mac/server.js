@@ -125,7 +125,7 @@ const server = http.createServer(async (req, res) => {
       const id = `${new Date().toISOString().slice(0, 10)}-${slug}-${Math.random().toString(36).slice(2, 6)}`;
       const d = jobDir(id); fs.mkdirSync(path.join(d, 'src'), { recursive: true });
       writeJSON(path.join(d, 'meta.json'), { id, name, created: Date.now(), stage: 'draft' });
-      writeJSON(path.join(d, 'brief.json'), { name, type: b.type || 'pracovni', text: String(b.text || ''), coverTitle: String(b.coverTitle || ''), coverSub: String(b.coverSub || ''), maxSeconds: +b.maxSeconds || 60 });
+      writeJSON(path.join(d, 'brief.json'), { name, type: b.type || 'pracovni', text: String(b.text || ''), coverTitle: String(b.coverTitle || ''), coverSub: String(b.coverSub || ''), coverVariant: ['foto', 'svetly', 'tmavy'].includes(b.coverVariant) ? b.coverVariant : 'foto', maxSeconds: +b.maxSeconds || 60 });
       return send(res, 200, { id });
     }
     const id = p[2]; const d = id && jobDir(id);

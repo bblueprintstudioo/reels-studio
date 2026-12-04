@@ -25,7 +25,8 @@ brandu (CLAUDE.md) a jejích preferencí. Pochybnosti zapiš do `notes.md`.
    - `labels`: krátký štítek (2–4 slova) na začátku nové sekce, 1–3 na video. U osobních reelsek žádné.
    - `labelTone`: "dark" (výchozí, světlá stěna) nebo "light" pro tmavé pozadí.
    - `cover`: podle zadání. Bez zadání vymysli krátký nadpis (2 řádky, `|` zalomení, jedno slovo `*kurzívou*`).
-     Varianta „foto“, `handle: false`, pokud Lucie neřekne jinak. Když je v src/ fotka, použij ji (`photo: true`);
+     `variant` vždy přesně podle `brief.coverVariant` (Lucie ho zaškrtává ve Studiu: „foto“, „svetly“, „tmavy“);
+     u „tmavy“ fotka není. `handle: false`, pokud Lucie neřekne jinak. Když je v src/ fotka, použij ji (`photo: true`);
      jinak `frameAt` = zdrojový čas snímku s výrazným výrazem obličeje. Text nesmí zakrýt obličej:
      obličej nahoře/uprostřed → `textY` 70–76; obličej dole → `textY` 26–32.
 5. **Ověř plán**: `"$REELS_PY" "$REELS_APP/pipeline/plan.py"` vypíše délku a titulky. Uprav edit.json, dokud

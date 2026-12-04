@@ -93,6 +93,7 @@ details summary{cursor:pointer;color:var(--muted);font-size:14px}
         </div>
         <div class="row">
           <div><span class="step">Typ</span><div class="seg" id="type"><button type="button" data-v="pracovni" aria-pressed="true">Pracovní</button><button type="button" data-v="osobni" aria-pressed="false">Osobní</button></div></div>
+          <div><span class="step">Cover</span><div class="seg" id="cv"><button type="button" data-v="foto" aria-pressed="true">S fotkou</button><button type="button" data-v="svetly" aria-pressed="false">Světlý</button><button type="button" data-v="tmavy" aria-pressed="false">Tmavý</button></div></div>
           <label style="width:150px">Max. délka (s)<input type="text" id="max" value="60" inputmode="numeric"></label>
         </div>
         <div>
@@ -118,7 +119,7 @@ details summary{cursor:pointer;color:var(--muted);font-size:14px}
 <script>
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let videos = [], cover = null, type = 'pracovni';
+let videos = [], cover = null, type = 'pracovni', cv = 'foto';
 const chosen = {}; // id -> selected version
 
 function pick(drop, input, multi, onFiles){
@@ -132,6 +133,7 @@ function pick(drop, input, multi, onFiles){
 const mb = b => (b/1048576).toFixed(b > 1e8 ? 0 : 1) + ' MB';
 pick($('dropV'), $('fileV'), true, fs => { videos = videos.concat(fs.filter(f => f.type.startsWith('video') || /\.(mov|mp4|m4v)$/i.test(f.name))); $('listV').textContent = videos.map(f => `${f.name} · ${mb(f.size)}`).join('  ·  '); if(!$('name').value && videos[0]) $('name').placeholder = videos[0].name.replace(/\.[^.]+$/, ''); });
 pick($('dropC'), $('fileC'), false, fs => { cover = fs[0] || null; $('listC').textContent = cover ? `${cover.name} · ${mb(cover.size)}` : ''; });
+$('cv').querySelectorAll('button').forEach(b => b.onclick = () => { cv = b.dataset.v; $('cv').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); });
 $('type').querySelectorAll('button').forEach(b => b.onclick = () => { type = b.dataset.v; $('type').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); });
 
 function upload(id, file, kind, done, total){
@@ -149,7 +151,7 @@ $('create').onclick = async () => {
   $('create').disabled = true; $('upbar').hidden = false; $('upmsg').textContent = 'Nahrávám…';
   try{
     const r = await fetch('/api/jobs', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({
-      name: $('name').value.trim() || $('name').placeholder, text: $('text').value, coverTitle: $('ct').value, coverSub: $('cs').value, type, maxSeconds: +$('max').value || 60 })});
+      name: $('name').value.trim() || $('name').placeholder, text: $('text').value, coverTitle: $('ct').value, coverSub: $('cs').value, coverVariant: cv, type, maxSeconds: +$('max').value || 60 })});
     const { id } = await r.json();
     const all = [...videos.map(f => [f,'video']), ...(cover ? [[cover,'cover']] : [])];
     const total = all.reduce((a,[f]) => a + f.size, 0); let done = 0;
