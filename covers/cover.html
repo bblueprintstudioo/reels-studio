@@ -48,6 +48,6 @@ if(v==="foto") h += `<div class="bg" style="background-image:url('${C.photo}');b
 if(C.series) h += `<div class="corner"><span>${esc(C.series)}</span><span>${esc(C.seriesNo||"")}</span></div>`;
 h += `<div class="stack">${C.kicker?`<p class="kick">${esc(C.kicker)}</p>`:""}<h1>${fmt(C.title)}</h1>${C.sub?`<p class="sub">${fmt(C.sub)}</p>`:""}</div>`;
 if(v==="svetly" && C.photo) h += `<div class="ph ${ps}" style="background-image:url('${C.photo}');background-position:${C.focus||"center"}${ps==="card"?`;transform:rotate(${C.tilt??-2}deg)`:""}"></div>`;
-h += `<p class="handle">${esc(C.handle||"@lucie.tomanova")}</p></div>`;
+h += (C.handle===false ? "" : `<p class="handle">${esc(C.handle||"@lucie.tomanova")}</p>`) + `</div>`;
 document.getElementById("root").innerHTML = h;
 </script></body></html>
