@@ -17,6 +17,10 @@ Komunikace česky, **vykání**. Postup výroby je v `PRODUCTION.md`.
   „světlý“ (světle šedé pozadí + malá natočená fotka bez rámečku), „tmavý“ (seriály). Text v pásu y 240–1680
   (mřížka profilu ořezává na 3:4). Bez handlu dole, pokud ho Lucie nechce.
 
+## Efekty
+Knihovna efektů je ve složce `effects/` (Lucie je vybírá ve Studiu zaškrtnutím). Popis a postup přidání nového
+efektu je v `PRODUCTION.md`, část „Nový efekt“. Screenshoty webů: karta se zaoblenými rohy, bez bílého rámečku.
+
 ## Preference Lucie (platí pro každé reelsko)
 - 2026-12-04: **Žádný barevný filtr.** Barvy neupravovat; iPhone HDR jen technicky převést (tonemap hable).
 - 2026-12-04: **Žádný úvodní text / hook** přes video (ani v bloku, ani bez podkladu).

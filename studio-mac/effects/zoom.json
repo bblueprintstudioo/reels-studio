@@ -1,0 +1,5 @@
+{
+  "id": "zoom", "order": 10, "name": "Zoom na obličej", "default": true,
+  "desc": "Lehké přiblížení na obličej u silné věty, na konci odstavce nebo u slova, které určíte v popisu.",
+  "claude": "edit.json `zooms`: [[začátek, konec]] ve zdrojových časech, 1,5–4,5 s, typicky 2–4 na minutu. Vždy na pointě / konci sekce a přesně u slov, která Lucie v zadání jmenuje. Síla `zoomAmount` (výchozí 12 = 12 %)."
+}

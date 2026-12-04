@@ -1,0 +1,5 @@
+{
+  "id": "progress", "order": 30, "name": "Ukazatel průběhu", "default": true,
+  "desc": "Tenká linka dole, která ukazuje, kolik videa ještě zbývá.",
+  "claude": "Nic nenastavuješ, compose.py ho kreslí, když je efekt vybraný."
+}

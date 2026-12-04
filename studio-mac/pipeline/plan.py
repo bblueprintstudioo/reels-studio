@@ -11,6 +11,7 @@ edit.json:
   "labels": [[45.16, "Jak na to jdu já"]],                 # štítek sekce, zdrojový čas začátku
   "captionY": null,                                        # null = automaticky podle obličeje
   "tail": 1.0,                                             # kolik sekund nechat po posledním slově (ztmavnutí)
+  "screens": [...],                                        # efekty se screenshoty, viz screens.py a effects/
   "cover": {...}                                           # viz cover.py
 }
 """
@@ -125,8 +126,12 @@ total = sum(b - a for a, b in keep)
 plan = {"keep": keep, "total": total, "captions": C,
         "zooms": [[round(m(a), 3), round(m(b), 3)] for a, b in (E.get("zooms") or [])],
         "labels": [[round(m(t), 3), x] for t, x in (E.get("labels") or [])],
-        "captionY": E.get("captionY"), "labelTone": E.get("labelTone", "dark")}
+        "captionY": E.get("captionY"), "labelTone": E.get("labelTone", "dark"),
+        "screens": [dict(x, start=round(m(x["start"]), 3), end=round(m(x["end"]), 3),
+                         switches=[round(m(t), 3) for t in x.get("switches") or []]) for x in (E.get("screens") or [])]}
 save("plan.json", plan)
 print(f"střihů {len(keep)-1}, délka {total:.1f} s, titulků {len(C)}")
+for x in plan["screens"]:
+    print(f"efekt {x['effect']} {x['start']:.2f}-{x['end']:.2f} přechody {x['switches']}")
 for c in C:
     print(f"{c['s']:7.2f}-{c['e']:7.2f} " + " ".join(("*" + w["w"] + "*") if w["emph"] else w["w"] for w in c["words"]))

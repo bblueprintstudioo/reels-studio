@@ -1,0 +1,6 @@
+{
+  "id": "scroll", "order": 50, "name": "Scroll webu nahoru a dolů", "default": false,
+  "input": {"kind": "images", "label": "Dlouhé screenshoty celé stránky"},
+  "desc": "Dlouhý screenshot webu se posouvá nahoru nebo dolů, jako když stránkou scrollujete prstem.",
+  "claude": "edit.json `screens`: {\"effect\": \"scroll\", \"images\": [jeden dlouhý screenshot ze src/effects/scroll/], \"start\": t, \"end\": t, \"switches\": [časy jednotlivých tahů prstem] nebo [] = plynulý scroll po celou dobu, \"dir\": \"up\" (obsah jede nahoru = scroll dolů po stránce, výchozí) | \"down\", \"layout\": \"karta\"|\"pul\"|\"cela\"}. Víc screenshotů = víc položek v `screens`. Tahy najdi přes `pipeline/gestures.py` (svislé pohyby)."
+}

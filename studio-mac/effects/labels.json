@@ -1,0 +1,5 @@
+{
+  "id": "labels", "order": 20, "name": "Štítky sekcí", "default": true,
+  "desc": "Malý nápis vlevo nahoře na začátku nové části videa (např. „Jak na to jdu já“).",
+  "claude": "edit.json `labels`: [[zdrojový čas, \"2–4 slova\"]], 1–3 na video. `labelTone` \"dark\" (světlé pozadí) nebo \"light\"."
+}

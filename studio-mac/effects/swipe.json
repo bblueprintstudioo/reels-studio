@@ -1,0 +1,6 @@
+{
+  "id": "swipe", "order": 40, "name": "Swipe screenshotů do strany", "default": false,
+  "input": {"kind": "images", "label": "Screenshoty webů (v pořadí, jak se mají střídat)"},
+  "desc": "Screenshoty webů se střídají posunem do strany, jako když je prstem odsouváte. Pohyb ruky ve videu se najde sám.",
+  "claude": "edit.json `screens`: {\"effect\": \"swipe\", \"images\": [cesty ze src/effects/swipe/ v pořadí], \"start\": t, \"end\": t, \"switches\": [časy přechodů], \"dir\": \"left\"|\"right\"|\"up\"|\"down\", \"layout\": \"karta\"|\"pul\"|\"cela\"}. Časy zdrojové. Přechodů je len(images)-1. Spusť `\"$REELS_PY\" \"$REELS_APP/pipeline/gestures.py\"`: vypíše pohyby ruky (čas a směr); přechody dej na ně, jinak na konec vět. `dir` = směr pohybu prstu (výchozí \"left\", u Luciina „doprava“ \"right\"). Úsek začni krátce před prvním pohybem / když o webu začne mluvit, skonči po posledním. `layout` výchozí \"karta\"."
+}

@@ -43,3 +43,19 @@ def load(name, default=None):
 
 def save(name, data):
     json.dump(data, open(name, "w"), ensure_ascii=False, indent=1)
+
+
+def load_image(path):
+    """Otevře obrázek včetně HEIC (iPhone); vrací PIL Image v RGB."""
+    from PIL import Image
+    if path.lower().endswith((".heic", ".heif")):
+        try:
+            import pillow_heif
+            pillow_heif.register_heif_opener()
+        except ImportError:
+            import shutil, tempfile
+            if shutil.which("sips"):
+                tmp = tempfile.mktemp(suffix=".png")
+                subprocess.run(["sips", "-s", "format", "png", path, "--out", tmp], stdout=subprocess.DEVNULL, check=True)
+                path = tmp
+    return Image.open(path).convert("RGB")

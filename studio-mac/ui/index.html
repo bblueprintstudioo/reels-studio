@@ -57,6 +57,12 @@ textarea{min-height:150px;resize:vertical}
 .vers button[aria-pressed=true]{background:var(--fg);color:#fff}
 .empty{color:var(--muted);font-style:italic}
 pre.log{white-space:pre-wrap;font-size:12px;max-height:240px;overflow:auto;background:var(--bg);padding:10px;border-radius:8px}
+.fx{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.fxi{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg)}
+.fxi>label{flex-direction:row;align-items:flex-start;gap:10px;cursor:pointer}
+.fxi input[type=checkbox]{width:18px;height:18px;margin:2px 0 0;accent-color:var(--fg);flex:none}
+.fxi .d{display:block;font-weight:400;color:var(--muted);font-size:13px}
+.fxi .drop{padding:14px;margin-top:10px}.fxi .drop b{font-size:18px}
 details summary{cursor:pointer;color:var(--muted);font-size:14px}
 </style>
 </head>
@@ -97,6 +103,10 @@ details summary{cursor:pointer;color:var(--muted);font-size:14px}
           <label style="width:150px">Max. délka (s)<input type="text" id="max" value="60" inputmode="numeric"></label>
         </div>
         <div>
+          <span class="step">Efekty</span>
+          <div id="fx" class="fx"></div>
+        </div>
+        <div>
           <button class="btn" id="create">Vytvořit reelsko</button>
           <div class="bar" id="upbar" hidden><i></i></div>
           <p class="step" id="upmsg"></p>
@@ -119,7 +129,7 @@ details summary{cursor:pointer;color:var(--muted);font-size:14px}
 <script>
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let videos = [], cover = null, type = 'pracovni', cv = 'foto';
+let videos = [], cover = null, fxList = [], fxFiles = {}, type = 'pracovni', cv = 'foto';
 const chosen = {}; // id -> selected version
 
 function pick(drop, input, multi, onFiles){
@@ -136,10 +146,28 @@ pick($('dropC'), $('fileC'), false, fs => { cover = fs[0] || null; $('listC').te
 $('cv').querySelectorAll('button').forEach(b => b.onclick = () => { cv = b.dataset.v; $('cv').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); });
 $('type').querySelectorAll('button').forEach(b => b.onclick = () => { type = b.dataset.v; $('type').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); });
 
-function upload(id, file, kind, done, total){
+async function loadFx(){
+  try{ fxList = await (await fetch('/api/effects')).json(); }catch{ return; }
+  $('fx').innerHTML = fxList.map(f => `<div class="fxi" data-fx="${esc(f.id)}"><label><input type="checkbox" ${f.default ? 'checked' : ''}><span>${esc(f.name)}<span class="d">${esc(f.desc)}</span></span></label>
+    ${f.input ? `<div data-in hidden><div class="drop" tabindex="0" role="button"><b>${esc(f.input.label)}</b><span>přetáhněte nebo klikněte, v pořadí, jak mají jít za sebou</span></div><input type="file" accept="image/*,.heic,.HEIC" multiple hidden><div class="files"></div></div>` : ''}</div>`).join('');
+  $('fx').querySelectorAll('.fxi').forEach(el => {
+    const id = el.dataset.fx, cb = el.querySelector('input[type=checkbox]'), box = el.querySelector('[data-in]');
+    if(!box) return;
+    const sync = () => box.hidden = !cb.checked; cb.onchange = sync; sync();
+    fxFiles[id] = [];
+    pick(box.querySelector('.drop'), box.querySelector('input[type=file]'), true, fs => {
+      fxFiles[id] = fxFiles[id].concat(fs.filter(f => f.type.startsWith('image') || /\.hei[cf]$/i.test(f.name)));
+      box.querySelector('.files').textContent = fxFiles[id].map((f, i) => `${i + 1}. ${f.name}`).join('  ·  ');
+    });
+  });
+}
+const fxChosen = () => [...$('fx').querySelectorAll('.fxi')].filter(el => el.querySelector('input[type=checkbox]').checked).map(el => el.dataset.fx);
+loadFx();
+
+function upload(id, file, kind, done, total, effect){
   return new Promise((res, rej) => {
     const x = new XMLHttpRequest();
-    x.open('PUT', `/api/jobs/${id}/upload?kind=${kind}&name=${encodeURIComponent(file.name)}`);
+    x.open('PUT', `/api/jobs/${id}/upload?kind=${kind}&name=${encodeURIComponent(file.name)}${effect ? '&effect=' + effect : ''}`);
     x.upload.onprogress = e => { $('upbar').firstElementChild.style.width = ((done + e.loaded) / total * 100).toFixed(1) + '%'; };
     x.onload = () => x.status === 200 ? res() : rej(new Error(x.responseText));
     x.onerror = () => rej(new Error('Nahrávání selhalo'));
@@ -151,14 +179,16 @@ $('create').onclick = async () => {
   $('create').disabled = true; $('upbar').hidden = false; $('upmsg').textContent = 'Nahrávám…';
   try{
     const r = await fetch('/api/jobs', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({
-      name: $('name').value.trim() || $('name').placeholder, text: $('text').value, coverTitle: $('ct').value, coverSub: $('cs').value, coverVariant: cv, type, maxSeconds: +$('max').value || 60 })});
+      name: $('name').value.trim() || $('name').placeholder, text: $('text').value, coverTitle: $('ct').value, coverSub: $('cs').value, coverVariant: cv, effects: fxChosen(), type, maxSeconds: +$('max').value || 60 })});
     const { id } = await r.json();
-    const all = [...videos.map(f => [f,'video']), ...(cover ? [[cover,'cover']] : [])];
+    const chosenFx = fxChosen();
+    const all = [...videos.map(f => [f,'video']), ...(cover ? [[cover,'cover']] : []),
+      ...Object.entries(fxFiles).filter(([e]) => chosenFx.includes(e)).flatMap(([e, fs]) => fs.map(f => [f, 'asset', e]))];
     const total = all.reduce((a,[f]) => a + f.size, 0); let done = 0;
-    for(const [f, k] of all){ await upload(id, f, k, done, total); done += f.size; }
+    for(const [f, k, e] of all){ await upload(id, f, k, done, total, e); done += f.size; }
     await fetch(`/api/jobs/${id}/start`, {method:'POST'});
     $('upmsg').textContent = 'Hotovo, reelsko je ve výrobě.';
-    videos = []; cover = null; ['name','text','ct','cs'].forEach(i => $(i).value = ''); $('listV').textContent = ''; $('listC').textContent = '';
+    videos = []; cover = null; ['name','text','ct','cs'].forEach(i => $(i).value = ''); $('listV').textContent = ''; $('listC').textContent = ''; loadFx();
     refresh();
   }catch(e){ $('upmsg').textContent = 'Něco se nepovedlo: ' + e.message; }
   $('create').disabled = false; setTimeout(() => { $('upbar').hidden = true; $('upbar').firstElementChild.style.width = 0; }, 1500);

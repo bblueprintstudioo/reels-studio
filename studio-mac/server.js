@@ -113,6 +113,11 @@ const server = http.createServer(async (req, res) => {
       return serveFile(req, res, f);
     }
     if (p[0] !== 'api') { res.writeHead(404); return res.end(); }
+    if (req.method === 'GET' && p[1] === 'effects') {
+      const dir = path.join(APP, 'effects');
+      const list = fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => f.endsWith('.json')).map(f => readJSON(path.join(dir, f), null)).filter(Boolean) : [];
+      return send(res, 200, list.sort((a, b) => (a.order || 99) - (b.order || 99)).map(({ id, name, desc, input, default: def }) => ({ id, name, desc, input, default: !!def })));
+    }
 
     if (req.method === 'GET' && p[1] === 'jobs' && !p[2]) {
       const ids = fs.readdirSync(JOBS).filter(n => fs.existsSync(path.join(JOBS, n, 'meta.json')));
@@ -125,17 +130,24 @@ const server = http.createServer(async (req, res) => {
       const id = `${new Date().toISOString().slice(0, 10)}-${slug}-${Math.random().toString(36).slice(2, 6)}`;
       const d = jobDir(id); fs.mkdirSync(path.join(d, 'src'), { recursive: true });
       writeJSON(path.join(d, 'meta.json'), { id, name, created: Date.now(), stage: 'draft' });
-      writeJSON(path.join(d, 'brief.json'), { name, type: b.type || 'pracovni', text: String(b.text || ''), coverTitle: String(b.coverTitle || ''), coverSub: String(b.coverSub || ''), coverVariant: ['foto', 'svetly', 'tmavy'].includes(b.coverVariant) ? b.coverVariant : 'foto', maxSeconds: +b.maxSeconds || 60 });
+      writeJSON(path.join(d, 'brief.json'), { name, type: b.type || 'pracovni', text: String(b.text || ''), coverTitle: String(b.coverTitle || ''), coverSub: String(b.coverSub || ''), coverVariant: ['foto', 'svetly', 'tmavy'].includes(b.coverVariant) ? b.coverVariant : 'foto', effects: Array.isArray(b.effects) ? b.effects.map(String) : ['zoom', 'labels', 'progress'], maxSeconds: +b.maxSeconds || 60 });
       return send(res, 200, { id });
     }
     const id = p[2]; const d = id && jobDir(id);
     if (!d || !fs.existsSync(path.join(d, 'meta.json'))) return send(res, 404, { error: 'Zakázka neexistuje' });
 
     if (req.method === 'PUT' && p[3] === 'upload') {
-      const kind = u.searchParams.get('kind') === 'cover' ? 'cover' : 'video';
-      const ext = (path.extname(u.searchParams.get('name') || '') || (kind === 'cover' ? '.jpg' : '.mov')).toLowerCase().replace(/[^.a-z0-9]/g, '');
-      const n = kind === 'video' ? fs.readdirSync(path.join(d, 'src')).filter(f => f.startsWith('video')).length : 0;
-      const file = path.join(d, 'src', kind === 'video' ? `video${String(n + 1).padStart(2, '0')}${ext}` : `cover${ext}`);
+      const k = u.searchParams.get('kind'); const kind = ['cover', 'asset'].includes(k) ? k : 'video';
+      const ext = (path.extname(u.searchParams.get('name') || '') || (kind === 'video' ? '.mov' : '.jpg')).toLowerCase().replace(/[^.a-z0-9]/g, '');
+      let file;
+      if (kind === 'asset') {
+        const eff = String(u.searchParams.get('effect') || 'obrazky').replace(/[^a-z0-9-]/g, '') || 'obrazky';
+        const ad = path.join(d, 'src', 'effects', eff); fs.mkdirSync(ad, { recursive: true });
+        file = path.join(ad, `${String(fs.readdirSync(ad).length + 1).padStart(2, '0')}${ext}`);
+      } else {
+        const n = kind === 'video' ? fs.readdirSync(path.join(d, 'src')).filter(f => f.startsWith('video')).length : 0;
+        file = path.join(d, 'src', kind === 'video' ? `video${String(n + 1).padStart(2, '0')}${ext}` : `cover${ext}`);
+      }
       const ws = fs.createWriteStream(file);
       req.pipe(ws);
       ws.on('finish', () => send(res, 200, { ok: true, file: path.basename(file) }));
