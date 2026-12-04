@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="cs"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Forum&family=Nunito:wght@500;600;700&display=block">
+<style>
+/* Cover reelska 1080 × 1920. Profilová mřížka ukazuje jen střed 1080 × 1440 (y 240–1680): všechen text drží uvnitř. */
+:root{--antracit:#222323;--bila:#fff;--svetla:#f0f1f0;--tepla:#e3e1df;--taupe:#968e87;--vino:#967e7a;--display:"Forum",Georgia,serif;--text:"Nunito",sans-serif}
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1920px;overflow:hidden}
+.c{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:var(--text)}
+.bg{position:absolute;inset:0;background:center/cover no-repeat}
+.foto .bg{filter:saturate(.92) sepia(.06) brightness(1.02) contrast(.97)}
+.shade{position:absolute;inset:0}
+.foto .shade{background:radial-gradient(ellipse 85% 34% at 50% var(--ty,50%),rgb(34 35 35 / .55),rgb(34 35 35 / .28) 60%,rgb(34 35 35 / .12) 100%),linear-gradient(to top,rgb(34 35 35 / .5),rgb(34 35 35 / 0) 22%)}
+.stack{position:absolute;left:60px;right:60px;top:var(--ty,50%);transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;text-align:center;gap:34px}
+.kick{font-weight:600;font-size:30px;letter-spacing:.34em;text-transform:uppercase;padding-left:.34em}
+h1{font-family:var(--display);font-weight:400;font-size:var(--hs,184px);line-height:.96;letter-spacing:-.01em;text-wrap:balance}
+h1 em{font-family:var(--display);font-style:italic;font-synthesis:style}
+.sub{font-family:var(--display);font-style:italic;font-synthesis:style;font-size:58px;line-height:1.15}
+.rule{width:120px;border-top:2px solid currentColor;opacity:.6}
+.handle{position:absolute;left:0;right:0;top:1592px;text-align:center;font-weight:600;font-size:24px;letter-spacing:.34em;text-transform:uppercase;padding-left:.34em}
+.foto{color:var(--bila)} .foto h1,.foto .sub,.foto .kick{text-shadow:0 2px 24px rgb(0 0 0 / .35)}
+.foto .kick{color:#ece8e4}
+.svetly{background:var(--svetla);color:var(--antracit)} .svetly .kick{color:var(--taupe)} .svetly em,.svetly .sub{color:var(--taupe)}
+.tmavy{background:var(--antracit);color:var(--bila)} .tmavy .kick{color:#b9b2ab} .tmavy em,.tmavy .sub{color:var(--tepla)}
+/* Vínová: občasný akcent (accent:"vino") */
+.vino.svetly .kick,.vino.svetly em,.vino.svetly .sub{color:var(--vino)} .vino.tmavy .kick{color:#b8a29e} .vino.foto .kick{color:#e9d9d6}
+/* Fotka na světlém coveru: card = menší fotka bez rámečku (výchozí), split = přes celou šířku dole, arch = oblouk, fade = rozplynutí do pozadí */
+.ph{position:absolute;background:center/cover no-repeat;filter:saturate(.92) sepia(.06)}
+.ph.card{left:330px;top:1060px;width:420px;height:500px;box-shadow:0 18px 40px rgb(34 35 35 / .16)}
+.ph.split{left:0;right:0;top:1000px;bottom:0}
+.ph.arch{left:240px;width:600px;top:880px;height:810px;border-radius:300px 300px 0 0}
+.ph.fade{left:0;right:0;top:760px;bottom:0;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 38%);mask-image:linear-gradient(to bottom,transparent 0,#000 38%)}
+.svetly.hasph:not(.card) .handle{color:#fff;text-shadow:0 1px 10px rgb(0 0 0 / .45)}
+.svetly.hasph.arch .handle{color:var(--antracit);text-shadow:none;top:1712px}
+.foto .corner{text-shadow:0 1px 12px rgb(0 0 0 / .45);opacity:.9}
+.corner{position:absolute;inset:300px 70px auto 70px;display:flex;justify-content:space-between;font-weight:600;font-size:22px;letter-spacing:.3em;text-transform:uppercase;opacity:.75}
+</style></head>
+<body><div id="root"></div>
+<script>
+const C = window.COVER || {variant:"svetly",kicker:"Webdesign tip",title:"Web, který|má *duši*",sub:"a návštěvníci to poznají",handle:"@lucie.tomanova"};
+const esc = s => String(s||"").replace(/[&<>"]/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+const fmt = s => esc(s).replace(/\*([^*]+)\*/g,"<em>$1</em>").replace(/\|/g,"<br>");
+const v = C.variant || "foto";
+const ps = C.photoStyle || "card";
+const ty = C.textY || (v==="svetly" && C.photo ? (ps==="card" ? 37 : 30) : 50);
+let h = `<div class="c ${v}${C.accent==="vino"?" vino":""}${v==="svetly"&&C.photo?" hasph "+ps:""}" style="--ty:${ty}%;--hs:${C.size||184}px">`;
+if(v==="foto") h += `<div class="bg" style="background-image:url('${C.photo}');background-position:${C.focus||"center"}"></div><div class="shade"></div>`;
+if(C.series) h += `<div class="corner"><span>${esc(C.series)}</span><span>${esc(C.seriesNo||"")}</span></div>`;
+h += `<div class="stack">${C.kicker?`<p class="kick">${esc(C.kicker)}</p>`:""}<h1>${fmt(C.title)}</h1>${C.sub?`<p class="sub">${fmt(C.sub)}</p>`:""}</div>`;
+if(v==="svetly" && C.photo) h += `<div class="ph ${ps}" style="background-image:url('${C.photo}');background-position:${C.focus||"center"}${ps==="card"?`;transform:rotate(${C.tilt??-2}deg)`:""}"></div>`;
+h += (C.handle===false ? "" : `<p class="handle">${esc(C.handle||"@lucie.tomanova")}</p>`) + `</div>`;
+document.getElementById("root").innerHTML = h;
+</script></body></html>

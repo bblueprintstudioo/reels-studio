@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reels Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Forum&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+:root{--bg:#f0f1f0;--surface:#fff;--s2:#e3e1df;--fg:#222323;--muted:#625c58;--line:#dcd9d6;--taupe:#968e87;--vino:#967e7a;--ok:#2f6b4a;--err:#9a3b2f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 Nunito,system-ui,sans-serif;padding:0 16px 64px}
+.wrap{max-width:1180px;margin:0 auto}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:28px 0 18px}
+h1,h2,h3{font-family:Forum,Georgia,serif;font-weight:400;margin:0}
+h1{font-size:40px} h2{font-size:32px;margin:36px 0 4px} h3{font-size:24px}
+.sub{color:var(--muted);margin:0 0 16px}
+.kick{font-size:13px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+.new{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+@media (max-width:820px){.new{grid-template-columns:1fr}}
+label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px}
+label small{font-weight:400;color:var(--muted)}
+input[type=text],textarea,select{font:inherit;font-weight:400;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+textarea{min-height:150px;resize:vertical}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:26px 16px;text-align:center;cursor:pointer;background:var(--bg)}
+.drop.over{border-color:var(--fg)}
+.drop b{font-family:Forum,serif;font-weight:400;font-size:24px;display:block}
+.drop span{color:var(--muted);font-size:14px}
+.files{font-size:14px;color:var(--muted);margin-top:8px}
+.stack{display:flex;flex-direction:column;gap:16px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{font:inherit;font-weight:700;font-size:14px;letter-spacing:.06em;border:1px solid var(--fg);background:var(--fg);color:#fff;padding:11px 20px;border-radius:999px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.ghost{background:transparent;color:var(--fg)}
+.btn.small{padding:7px 14px;font-size:13px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.seg{display:flex;gap:6px}
+.seg button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--bg);color:var(--fg);padding:7px 14px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--fg);color:#fff;border-color:var(--fg)}
+.bar{height:6px;background:var(--s2);border-radius:99px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;width:0;background:var(--taupe);transition:width .2s}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px}
+.job{display:flex;flex-direction:column;gap:12px}
+.job .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.pill{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:99px;background:var(--s2);white-space:nowrap}
+.pill.review{background:var(--fg);color:#fff}.pill.error{background:#f3d9d4;color:var(--err)}.pill.approved{background:#dbe9df;color:var(--ok)}
+.step{font-size:14px;color:var(--muted)}
+.spin{display:inline-block;width:12px;height:12px;border:2px solid var(--taupe);border-right-color:transparent;border-radius:50%;animation:s 1s linear infinite;vertical-align:-1px;margin-right:6px}
+@keyframes s{to{transform:rotate(360deg)}}
+.media{display:grid;grid-template-columns:1.25fr 1fr;gap:10px}
+.media video,.media img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:10px;background:#000;display:block}
+.media img{background:var(--s2)}
+.notes{white-space:pre-wrap;font-size:14px;background:var(--bg);border-radius:10px;padding:12px;max-height:220px;overflow:auto}
+.vers{display:flex;gap:6px;flex-wrap:wrap}
+.vers button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:3px 10px;cursor:pointer}
+.vers button[aria-pressed=true]{background:var(--fg);color:#fff}
+.empty{color:var(--muted);font-style:italic}
+pre.log{white-space:pre-wrap;font-size:12px;max-height:240px;overflow:auto;background:var(--bg);padding:10px;border-radius:8px}
+details summary{cursor:pointer;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div><p class="kick">Lucie Tomanová</p><h1>Reels Studio</h1></div>
+    <span class="step" id="conn"></span>
+  </header>
+
+  <section class="card" aria-labelledby="hNew">
+    <h3 id="hNew">Nové reelsko</h3>
+    <p class="sub">Nahrajte video, napište, jak má vypadat, a klikněte na Vytvořit. Titulky, střih, zoomy i cover udělám sám.</p>
+    <div class="new">
+      <div class="stack">
+        <label>Název <small>jen pro vás, třeba téma videa</small><input type="text" id="name" placeholder="Opravuji web po AI"></label>
+        <div>
+          <div class="drop" id="dropV" tabindex="0" role="button"><b>Přetáhněte video</b><span>nebo klikněte a vyberte. Několik záběrů jednoho reelska je v pořádku.</span></div>
+          <input type="file" id="fileV" accept="video/*" multiple hidden>
+          <div class="files" id="listV"></div>
+        </div>
+        <div>
+          <div class="drop" id="dropC" tabindex="0" role="button"><b>Fotka na cover</b><span>nepovinné, jinak vyberu snímek z videa</span></div>
+          <input type="file" id="fileC" accept="image/*,.heic,.HEIC" hidden>
+          <div class="files" id="listC"></div>
+        </div>
+      </div>
+      <div class="stack">
+        <label>Jak má video vypadat? <small>Klidně volně, jako byste to psala mně: co zkrátit, kde zoom, co zdůraznit.</small>
+          <textarea id="text" placeholder="Např.: Zkrať na minutu, nech tam pointu o AI. Zoom u věty „tak jsem si ho vzala do parády“."></textarea></label>
+        <div class="row">
+          <label style="flex:1;min-width:200px">Nadpis coveru <small>| zalomí řádek, *slovo* kurzívou</small><input type="text" id="ct" placeholder="Opravuji web|po *AI*"></label>
+          <label style="flex:1;min-width:200px">Podnadpis coveru <small>nepovinné</small><input type="text" id="cs" placeholder="aneb zatím o práci nepřijdu!"></label>
+        </div>
+        <div class="row">
+          <div><span class="step">Typ</span><div class="seg" id="type"><button type="button" data-v="pracovni" aria-pressed="true">Pracovní</button><button type="button" data-v="osobni" aria-pressed="false">Osobní</button></div></div>
+          <label style="width:150px">Max. délka (s)<input type="text" id="max" value="60" inputmode="numeric"></label>
+        </div>
+        <div>
+          <button class="btn" id="create">Vytvořit reelsko</button>
+          <div class="bar" id="upbar" hidden><i></i></div>
+          <p class="step" id="upmsg"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <h2>Ve výrobě a ke kontrole</h2>
+  <p class="sub">Stav se obnovuje sám. Nahrubo hotové video si přehrajte a napište připomínky, nebo ho schvalte.</p>
+  <div class="grid" id="work"></div>
+
+  <h2>K publikování</h2>
+  <p class="sub">Hotová videa s coverem. Pošlete si je do mobilu (AirDrop) a po zveřejnění označte.</p>
+  <div class="grid" id="ready"></div>
+
+  <details style="margin-top:30px"><summary>Zveřejněná reelska</summary><div class="grid" id="done" style="margin-top:14px"></div></details>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let videos = [], cover = null, type = 'pracovni';
+const chosen = {}; // id -> selected version
+
+function pick(drop, input, multi, onFiles){
+  drop.onclick = () => input.click();
+  drop.onkeydown = e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); input.click(); } };
+  ['dragenter','dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));
+  ['dragleave','drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over'); }));
+  drop.addEventListener('drop', e => onFiles([...e.dataTransfer.files]));
+  input.onchange = () => onFiles([...input.files]);
+}
+const mb = b => (b/1048576).toFixed(b > 1e8 ? 0 : 1) + ' MB';
+pick($('dropV'), $('fileV'), true, fs => { videos = videos.concat(fs.filter(f => f.type.startsWith('video') || /\.(mov|mp4|m4v)$/i.test(f.name))); $('listV').textContent = videos.map(f => `${f.name} · ${mb(f.size)}`).join('  ·  '); if(!$('name').value && videos[0]) $('name').placeholder = videos[0].name.replace(/\.[^.]+$/, ''); });
+pick($('dropC'), $('fileC'), false, fs => { cover = fs[0] || null; $('listC').textContent = cover ? `${cover.name} · ${mb(cover.size)}` : ''; });
+$('type').querySelectorAll('button').forEach(b => b.onclick = () => { type = b.dataset.v; $('type').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); });
+
+function upload(id, file, kind, done, total){
+  return new Promise((res, rej) => {
+    const x = new XMLHttpRequest();
+    x.open('PUT', `/api/jobs/${id}/upload?kind=${kind}&name=${encodeURIComponent(file.name)}`);
+    x.upload.onprogress = e => { $('upbar').firstElementChild.style.width = ((done + e.loaded) / total * 100).toFixed(1) + '%'; };
+    x.onload = () => x.status === 200 ? res() : rej(new Error(x.responseText));
+    x.onerror = () => rej(new Error('Nahrávání selhalo'));
+    x.send(file);
+  });
+}
+$('create').onclick = async () => {
+  if(!videos.length){ $('upmsg').textContent = 'Nejdřív přidejte video.'; return; }
+  $('create').disabled = true; $('upbar').hidden = false; $('upmsg').textContent = 'Nahrávám…';
+  try{
+    const r = await fetch('/api/jobs', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({
+      name: $('name').value.trim() || $('name').placeholder, text: $('text').value, coverTitle: $('ct').value, coverSub: $('cs').value, type, maxSeconds: +$('max').value || 60 })});
+    const { id } = await r.json();
+    const all = [...videos.map(f => [f,'video']), ...(cover ? [[cover,'cover']] : [])];
+    const total = all.reduce((a,[f]) => a + f.size, 0); let done = 0;
+    for(const [f, k] of all){ await upload(id, f, k, done, total); done += f.size; }
+    await fetch(`/api/jobs/${id}/start`, {method:'POST'});
+    $('upmsg').textContent = 'Hotovo, reelsko je ve výrobě.';
+    videos = []; cover = null; ['name','text','ct','cs'].forEach(i => $(i).value = ''); $('listV').textContent = ''; $('listC').textContent = '';
+    refresh();
+  }catch(e){ $('upmsg').textContent = 'Něco se nepovedlo: ' + e.message; }
+  $('create').disabled = false; setTimeout(() => { $('upbar').hidden = true; $('upbar').firstElementChild.style.width = 0; }, 1500);
+};
+
+const post = (id, act, data) => fetch(`/api/jobs/${id}/${act}`, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(data || {})}).then(r => r.json());
+const STAGE = { working:'Ve výrobě', review:'Ke kontrole', error:'Zastaveno', approved:'Hotovo', posted:'Zveřejněno', draft:'Koncept' };
+
+function media(j){
+  const v = chosen[j.id] || j.versions[j.versions.length-1];
+  if(!v) return '';
+  const cov = j.covers.includes(`cover-v${v}.png`) ? `cover-v${v}.png` : j.covers[j.covers.length-1];
+  const vers = j.versions.length > 1 ? `<div class="vers">${j.versions.map(n => `<button data-a="ver" data-v="${n}" aria-pressed="${n===v}">Verze ${n}</button>`).join('')}</div>` : '';
+  return `${vers}<div class="media"><video src="/files/${j.id}/out/v${v}.mp4" controls playsinline preload="metadata"></video>${cov ? `<img src="/files/${j.id}/out/${cov}?v=${v}" alt="Cover">` : '<img alt="">'}</div>`;
+}
+function card(j){
+  const st = j.stage;
+  let body = '';
+  if(st === 'working') body = `<p class="step"><span class="spin"></span>${esc(j.queued > 0 ? 'Čeká ve frontě' : j.step || 'Pracuji…')}</p>` + (j.versions.length ? media(j) : '');
+  if(st === 'error') body = `<p class="step">${esc(j.step)}</p><div class="row"><button class="btn small" data-a="retry">Zkusit znovu</button></div><details><summary>Záznam práce</summary><pre class="log" data-log></pre></details>` + (j.versions.length ? media(j) : '');
+  if(st === 'review') body = media(j) + (j.notes ? `<details open><summary>Poznámky ke střihu</summary><div class="notes">${esc(j.notes)}</div></details>` : '') +
+    `<label>Co upravit? <textarea data-fb placeholder="Např.: zkrať úvod, zoom i u věty o fotkách, nadpis coveru jinak…" style="min-height:90px"></textarea></label>
+     <div class="row"><button class="btn small" data-a="feedback">Poslat připomínky</button><button class="btn small ghost" data-a="approve">Schválit</button></div>`;
+  if(st === 'approved' || st === 'posted'){
+    const v = chosen[j.id] || j.versions[j.versions.length-1];
+    const cov = j.covers.includes(`cover-v${v}.png`) ? `cover-v${v}.png` : j.covers[j.covers.length-1];
+    body = media(j) + `<div class="row"><a class="btn small" href="/files/${j.id}/out/v${v}.mp4" download="${esc(j.name)}.mp4">Stáhnout video</a>${cov ? `<a class="btn small ghost" href="/files/${j.id}/out/${cov}" download="${esc(j.name)} cover.png">Stáhnout cover</a>` : ''}<button class="btn small ghost" data-a="reveal">Ukázat ve Finderu</button>
+      ${st === 'approved' ? '<button class="btn small ghost" data-a="posted">Zveřejněno</button>' : '<button class="btn small ghost" data-a="unpost">Vrátit</button>'}</div>`;
+  }
+  return `<article class="card job" data-id="${j.id}"><div class="top"><div><h3>${esc(j.name)}</h3><span class="step">${new Date(j.created).toLocaleDateString('cs-CZ')}</span></div><span class="pill ${st}">${STAGE[st] || st}</span></div>${body}
+    <details><summary>Smazat</summary><button class="btn small ghost" data-a="delete" style="margin-top:8px">Opravdu smazat zakázku</button></details></article>`;
+}
+
+let last = '';
+async function refresh(){
+  let jobs;
+  try{ jobs = await (await fetch('/api/jobs')).json(); $('conn').textContent = ''; }
+  catch{ $('conn').textContent = 'Studio neběží. Spusťte ho znovu (Reels Studio.command).'; return; }
+  const sig = JSON.stringify(jobs.map(j => [j.id, j.stage, j.step, j.versions, j.covers, j.notes.length, chosen[j.id]]));
+  if(sig === last) return; last = sig;
+  // nepřekreslovat kartu, kde se právě píše nebo přehrává
+  const keep = new Set([...document.querySelectorAll('.job')].filter(c => c.contains(document.activeElement) || [...c.querySelectorAll('video')].some(v => !v.paused) || (c.querySelector('[data-fb]') && c.querySelector('[data-fb]').value)).map(c => c.dataset.id));
+  const put = (el, list, empty) => {
+    const html = list.map(j => keep.has(j.id) ? null : card(j));
+    if(!list.length){ el.innerHTML = `<p class="empty">${empty}</p>`; return; }
+    const old = new Map([...el.querySelectorAll('.job')].map(c => [c.dataset.id, c]));
+    el.textContent = '';
+    list.forEach((j, i) => { if(html[i] === null && old.get(j.id)) el.appendChild(old.get(j.id)); else { const t = document.createElement('template'); t.innerHTML = html[i] || card(j); el.appendChild(t.content.firstElementChild); } });
+  };
+  put($('work'), jobs.filter(j => ['working','review','error','draft'].includes(j.stage)), 'Nic se teď nevyrábí.');
+  put($('ready'), jobs.filter(j => j.stage === 'approved'), 'Zatím tu nic není.');
+  put($('done'), jobs.filter(j => j.stage === 'posted'), 'Zatím nic.');
+}
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-a]'); if(!b) return;
+  const c = b.closest('.job'); const id = c.dataset.id; const a = b.dataset.a;
+  if(a === 'ver'){ chosen[id] = +b.dataset.v; last = ''; c.dataset.id = id; c.querySelector('video')?.pause(); document.activeElement.blur(); return refresh(); }
+  if(a === 'feedback'){ const t = c.querySelector('[data-fb]').value.trim(); if(!t) return; b.disabled = true; c.querySelector('[data-fb]').value = ''; await post(id, 'feedback', {text:t}); }
+  else if(a === 'delete'){ await post(id, 'delete'); }
+  else await post(id, a);
+  document.activeElement.blur(); last = ''; refresh();
+});
+document.addEventListener('toggle', async e => {
+  const pre = e.target.querySelector && e.target.querySelector('[data-log]');
+  if(pre && e.target.open){ const id = e.target.closest('.job').dataset.id; pre.textContent = (await (await fetch(`/api/jobs/${id}/log`)).json()).log || '(prázdné)'; }
+}, true);
+refresh(); setInterval(refresh, 3000);
+</script>
+</body>
+</html>

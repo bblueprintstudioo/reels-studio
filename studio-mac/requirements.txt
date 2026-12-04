@@ -1,0 +1,5 @@
+faster-whisper>=1.0
+numpy
+pillow
+pillow-heif
+opencv-python-headless<5

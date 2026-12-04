@@ -1,0 +1,8 @@
+{
+  "name": "reels-studio",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Lokální Reels Studio pro Lucii Tomanovou",
+  "scripts": { "start": "node server.js" },
+  "dependencies": { "playwright": "^1.48.0" }
+}
