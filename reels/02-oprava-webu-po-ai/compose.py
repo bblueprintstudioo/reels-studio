@@ -31,10 +31,10 @@ def put(base, im, x, y, alpha=1.0):
         im=im.copy(); a=im.getchannel('A').point(lambda v: int(v*alpha)); im.putalpha(a)
     base.alpha_composite(im,(int(x),int(y)))
 dur=float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0','cut.mp4']))
-N=int(round(dur*FPS)); ENDD=3.2; NE=int(ENDD*FPS)
+N=int(round(dur*FPS)); ENDD=0; NE=0; FADE=1.0
 dec=subprocess.Popen(['ffmpeg','-v','error','-i','cut.mp4','-f','rawvideo','-pix_fmt','rgb24','-'],stdout=subprocess.PIPE)
 enc=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-i','cut.mp4',
-  '-map','0:v','-map','1:a','-af',f'apad=pad_dur={ENDD},afade=t=out:st={dur-0.4:.2f}:d=0.4','-t',f'{dur+ENDD:.3f}',
+  '-map','0:v','-map','1:a','-af',f'afade=t=out:st={dur-FADE:.2f}:d={FADE}','-t',f'{dur:.3f}',
   '-c:v','libx264','-preset','slow','-crf','17','-profile:v','high','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709',
   '-c:a','aac','-b:a','192k','-ar','48000','-movflags','+faststart','out.mp4'],stdin=subprocess.PIPE)
 last=None; i=0
@@ -59,16 +59,17 @@ while True:
         if s<=t<s+LABD:
             a=min(1,(t-s)/0.35,(s+LABD-t)/0.35); put(base,im,46-(1-min(1,(t-s)/0.35))*30,LABY,a)
     # hook
-    if t<HOOKD+0.3:
+    if False:
         a=min(1,(t+0.15)/0.4,(HOOKD+0.3-t)/0.3); put(base,hook,(W-hook.width)//2,HOOKY-(1-min(1,(t+0.15)/0.4))*30,a)
     # progress bar
     arr=np.asarray(base).copy(); bw=int(W*min(1,t/dur))
     arr[H-8:H,:,:3]=(arr[H-8:H,:,:3]*0.65+255*0.35).astype(np.uint8); arr[H-8:H,:bw]=TAUPE
+    if t>dur-FADE: arr[:,:,:3]=(arr[:,:,:3]*max(0.0,(dur-t)/FADE)).astype(np.uint8)
     out=Image.fromarray(arr,'RGBA').convert('RGB')
     enc.stdin.write(out.tobytes()); last=fr; i+=1
     if i%300==0: print(i,'/',N,flush=True)
 # end card
-bg=last.filter(ImageFilter.GaussianBlur(22)).convert('RGBA')
+bg=None
 dark=Image.new('RGBA',(W,H),(34,35,35,0))
 for j in range(NE):
     t=j/FPS; p=ease(t/0.5)
