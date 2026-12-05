@@ -1,6 +1,10 @@
 #!/bin/bash
 cd "$(dirname "$0")"
-export PATH="/opt/homebrew/bin:/usr/local/bin:$HOME/.local/bin:$HOME/.npm-global/bin:$PATH"
+export PATH="/opt/homebrew/bin:/usr/local/bin:$HOME/.local/bin:$HOME/.npm-global/bin:/usr/sbin:/sbin:$PATH"
+
+# Když už jedna instance Studia běží, ukončit ji (jinak by port 4790 byl obsazený)
+lsof -ti tcp:4790 | xargs kill 2>/dev/null
+sleep 0.5
 
 # --- Samoaktualizace: stáhne nejnovější verzi Studia z GitHubu ---
 # Aktualizuje jen soubory kódu. Zakázky (jobs/), .venv a node_modules zůstávají.
