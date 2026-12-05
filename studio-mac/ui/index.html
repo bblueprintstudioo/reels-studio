@@ -99,9 +99,7 @@ details summary{cursor:pointer;color:var(--muted);font-size:14px}
           <label style="flex:1;min-width:200px">Podnadpis coveru <small>nepovinné</small><input type="text" id="cs" placeholder="aneb zatím o práci nepřijdu!"></label>
         </div>
         <div class="row">
-          <div><span class="step">Typ</span><div class="seg" id="type"><button type="button" data-v="pracovni" aria-pressed="true">Pracovní</button><button type="button" data-v="osobni" aria-pressed="false">Osobní</button></div></div>
           <div><span class="step">Cover</span><div class="seg" id="cv"><button type="button" data-v="foto" aria-pressed="true">S fotkou</button><button type="button" data-v="svetly" aria-pressed="false">Světlý</button><button type="button" data-v="tmavy" aria-pressed="false">Tmavý</button></div></div>
-          <label style="width:150px">Max. délka (s)<input type="text" id="max" value="60" inputmode="numeric"></label>
         </div>
         <div>
           <span class="step">Efekty</span>
@@ -130,7 +128,7 @@ details summary{cursor:pointer;color:var(--muted);font-size:14px}
 <script>
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let videos = [], cover = null, fxList = [], fxFiles = {}, type = 'pracovni', cv = 'foto';
+let videos = [], cover = null, fxList = [], fxFiles = {}, cv = 'foto';
 const chosen = {}; // id -> selected version
 
 function pick(drop, input, multi, onFiles){
@@ -145,7 +143,6 @@ const mb = b => (b/1048576).toFixed(b > 1e8 ? 0 : 1) + ' MB';
 pick($('dropV'), $('fileV'), true, fs => { videos = videos.concat(fs.filter(f => f.type.startsWith('video') || /\.(mov|mp4|m4v)$/i.test(f.name))); $('listV').textContent = videos.map(f => `${f.name} · ${mb(f.size)}`).join('  ·  '); if(!$('name').value && videos[0]) $('name').placeholder = videos[0].name.replace(/\.[^.]+$/, ''); });
 pick($('dropC'), $('fileC'), false, fs => { cover = fs[0] || null; $('listC').textContent = cover ? `${cover.name} · ${mb(cover.size)}` : ''; });
 $('cv').querySelectorAll('button').forEach(b => b.onclick = () => { cv = b.dataset.v; $('cv').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); });
-$('type').querySelectorAll('button').forEach(b => b.onclick = () => { type = b.dataset.v; $('type').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); });
 
 async function loadFx(){
   try{ fxList = await (await fetch('/api/effects')).json(); }catch{ return; }
@@ -180,7 +177,7 @@ $('create').onclick = async () => {
   $('create').disabled = true; $('upbar').hidden = false; $('upmsg').textContent = 'Nahrávám…';
   try{
     const r = await fetch('/api/jobs', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({
-      name: $('name').value.trim() || $('name').placeholder, text: $('text').value, coverTitle: $('ct').value, coverSub: $('cs').value, coverVariant: cv, effects: fxChosen(), type, maxSeconds: +$('max').value || 60 })});
+      name: $('name').value.trim() || $('name').placeholder, text: $('text').value, coverTitle: $('ct').value, coverSub: $('cs').value, coverVariant: cv, effects: fxChosen() })});
     const { id } = await r.json();
     const chosenFx = fxChosen();
     const all = [...videos.map(f => [f,'video']), ...(cover ? [[cover,'cover']] : []),
@@ -230,34 +227,40 @@ function card(j){
     <details><summary>Smazat</summary><button class="btn small ghost" data-a="delete" style="margin-top:8px">Opravdu smazat zakázku</button></details></article>`;
 }
 
-let last = '';
+let drawn = {};  // id -> podpis karty, která je právě vykreslená
+const jobSig = j => JSON.stringify([j.stage, j.step, j.versions, j.covers, j.notes.length, chosen[j.id]]);
 async function refresh(){
   let jobs;
   try{ jobs = await (await fetch('/api/jobs')).json(); $('conn').textContent = ''; }
   catch{ $('conn').textContent = 'Studio neběží. Spusťte ho znovu (Reels Studio.command).'; return; }
-  const sig = JSON.stringify(jobs.map(j => [j.id, j.stage, j.step, j.versions, j.covers, j.notes.length, chosen[j.id]]));
-  if(sig === last) return; last = sig;
-  // nepřekreslovat kartu, kde se právě píše nebo přehrává
-  const keep = new Set([...document.querySelectorAll('.job')].filter(c => c.contains(document.activeElement) || [...c.querySelectorAll('video')].some(v => !v.paused) || (c.querySelector('[data-fb]') && c.querySelector('[data-fb]').value)).map(c => c.dataset.id));
+  // kartu, kde se právě píše připomínka, nepřekreslovat, ať se rozepsaný text neztratí
+  const editing = new Set([...document.querySelectorAll('.job')].filter(c => c.contains(document.activeElement) || (c.querySelector('[data-fb]') && c.querySelector('[data-fb]').value)).map(c => c.dataset.id));
   const put = (el, list, empty) => {
-    const html = list.map(j => keep.has(j.id) ? null : card(j));
     if(!list.length){ el.innerHTML = `<p class="empty">${empty}</p>`; return; }
     const old = new Map([...el.querySelectorAll('.job')].map(c => [c.dataset.id, c]));
     el.textContent = '';
-    list.forEach((j, i) => { if(html[i] === null && old.get(j.id)) el.appendChild(old.get(j.id)); else { const t = document.createElement('template'); t.innerHTML = html[i] || card(j); el.appendChild(t.content.firstElementChild); } });
+    for(const j of list){
+      const sig = jobSig(j), node = old.get(j.id);
+      // kartu vykreslit znovu jen když se u ní něco změnilo; jinak nechat tu stávající –
+      // zůstane zachovaná i pozice právě přehrávaného nebo posouvaného videa
+      if(node && (drawn[j.id] === sig || editing.has(j.id))){ el.appendChild(node); }
+      else { const t = document.createElement('template'); t.innerHTML = card(j); el.appendChild(t.content.firstElementChild); drawn[j.id] = sig; }
+    }
   };
   put($('work'), jobs.filter(j => ['working','review','error','draft'].includes(j.stage)), 'Nic se teď nevyrábí.');
   put($('ready'), jobs.filter(j => j.stage === 'approved'), 'Zatím tu nic není.');
   put($('done'), jobs.filter(j => j.stage === 'posted'), 'Zatím nic.');
+  const ids = new Set(jobs.map(j => j.id)); Object.keys(drawn).forEach(k => { if(!ids.has(k)) delete drawn[k]; });
+  tickElapsed();
 }
 document.addEventListener('click', async e => {
   const b = e.target.closest('[data-a]'); if(!b) return;
   const c = b.closest('.job'); const id = c.dataset.id; const a = b.dataset.a;
-  if(a === 'ver'){ chosen[id] = +b.dataset.v; last = ''; c.dataset.id = id; c.querySelector('video')?.pause(); document.activeElement.blur(); return refresh(); }
+  if(a === 'ver'){ chosen[id] = +b.dataset.v; c.querySelector('video')?.pause(); document.activeElement.blur(); return refresh(); }
   if(a === 'feedback'){ const t = c.querySelector('[data-fb]').value.trim(); if(!t) return; b.disabled = true; c.querySelector('[data-fb]').value = ''; await post(id, 'feedback', {text:t}); }
   else if(a === 'delete'){ await post(id, 'delete'); }
   else await post(id, a);
-  document.activeElement.blur(); last = ''; refresh();
+  document.activeElement.blur(); refresh();
 });
 document.addEventListener('toggle', async e => {
   const pre = e.target.querySelector && e.target.querySelector('[data-log]');
