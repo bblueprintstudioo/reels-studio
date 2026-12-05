@@ -46,6 +46,7 @@ textarea{min-height:150px;resize:vertical}
 .pill{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:99px;background:var(--s2);white-space:nowrap}
 .pill.review{background:var(--fg);color:#fff}.pill.error{background:#f3d9d4;color:var(--err)}.pill.approved{background:#dbe9df;color:var(--ok)}
 .step{font-size:14px;color:var(--muted)}
+.elapsed{font-variant-numeric:tabular-nums}
 .spin{display:inline-block;width:12px;height:12px;border:2px solid var(--taupe);border-right-color:transparent;border-radius:50%;animation:s 1s linear infinite;vertical-align:-1px;margin-right:6px}
 @keyframes s{to{transform:rotate(360deg)}}
 .media{display:grid;grid-template-columns:1.25fr 1fr;gap:10px}
@@ -196,6 +197,13 @@ $('create').onclick = async () => {
 
 const post = (id, act, data) => fetch(`/api/jobs/${id}/${act}`, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(data || {})}).then(r => r.json());
 const STAGE = { working:'Ve výrobě', review:'Ke kontrole', error:'Zastaveno', approved:'Hotovo', posted:'Zveřejněno', draft:'Koncept' };
+function fmtElapsed(started){
+  const s = Math.max(0, Math.floor((Date.now() - started) / 1000));
+  const m = Math.floor(s / 60), r = s % 60;
+  return m ? `${m} min ${String(r).padStart(2,'0')} s` : `${r} s`;
+}
+function tickElapsed(){ document.querySelectorAll('.elapsed').forEach(el => { const t = +el.dataset.started; if(t) el.textContent = fmtElapsed(t); }); }
+setInterval(tickElapsed, 1000);
 
 function media(j){
   const v = chosen[j.id] || j.versions[j.versions.length-1];
@@ -207,7 +215,7 @@ function media(j){
 function card(j){
   const st = j.stage;
   let body = '';
-  if(st === 'working') body = `<p class="step"><span class="spin"></span>${esc(j.queued > 0 ? 'Čeká ve frontě' : j.step || 'Pracuji…')}</p>` + (j.versions.length ? media(j) : '');
+  if(st === 'working') body = `<p class="step"><span class="spin"></span>${esc(j.queued > 0 ? 'Čeká ve frontě' : j.step || 'Pracuji…')}${j.queued <= 0 && j.startedAt ? ` · pracuji <span class="elapsed" data-started="${j.startedAt}">${fmtElapsed(j.startedAt)}</span>` : ''}</p>` + (j.versions.length ? media(j) : '');
   if(st === 'error') body = `<p class="step">${esc(j.step)}</p><div class="row"><button class="btn small" data-a="retry">Zkusit znovu</button></div><details><summary>Záznam práce</summary><pre class="log" data-log></pre></details>` + (j.versions.length ? media(j) : '');
   if(st === 'review') body = media(j) + (j.notes ? `<details open><summary>Poznámky ke střihu</summary><div class="notes">${esc(j.notes)}</div></details>` : '') +
     `<label>Co upravit? <textarea data-fb placeholder="Např.: zkrať úvod, zoom i u věty o fotkách, nadpis coveru jinak…" style="min-height:90px"></textarea></label>

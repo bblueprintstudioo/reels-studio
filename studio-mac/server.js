@@ -35,6 +35,7 @@ function jobInfo(id) {
   const notes = fs.existsSync(path.join(d, 'notes.md')) ? fs.readFileSync(path.join(d, 'notes.md'), 'utf8') : '';
   const srcs = fs.existsSync(path.join(d, 'src')) ? fs.readdirSync(path.join(d, 'src')) : [];
   return { ...meta, stage, step: st.step || '', queued: queue.findIndex(q => q.id === id), versions,
+    startedAt: st.state === 'processing' ? (st.startedAt || null) : null,
     covers: outs.filter(f => /^cover-v\d+\.png$/.test(f)).sort(), notes, sources: srcs };
 }
 
@@ -57,7 +58,7 @@ function pump() {
   const d = jobDir(id);
   const log = fs.openSync(path.join(d, 'claude.log'), 'a');
   fs.writeSync(log, `\n===== ${new Date().toISOString()} ${kind} =====\n`);
-  writeJSON(path.join(d, 'status.json'), { ...readJSON(path.join(d, 'status.json'), {}), state: 'processing', step: 'Claude začíná pracovat' });
+  writeJSON(path.join(d, 'status.json'), { ...readJSON(path.join(d, 'status.json'), {}), state: 'processing', step: 'Claude začíná pracovat', startedAt: Date.now() });
   const args = ['-p', prompt(id, kind, text), '--add-dir', APP, '--permission-mode', 'acceptEdits',
     '--allowedTools', 'Bash Read Write Edit Glob Grep'];
   const env = { ...process.env, REELS_APP: APP, REELS_PY: PY, PATH: `${path.join(APP, '.venv/bin')}:${path.join(APP, 'node_modules/.bin')}:/opt/homebrew/bin:/usr/local/bin:${process.env.PATH}` };
