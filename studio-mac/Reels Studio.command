@@ -9,6 +9,8 @@ if [ -d "$SRC/.git" ]; then
   echo "Hledám aktualizace Studia…"
   if git -C "$SRC" pull --ff-only --quiet 2>/dev/null; then
     while IFS= read -r f; do
+      # Sám sebe nepřepisovat – jinak by macOS po každé aktualizaci znovu blokoval spuštění.
+      [ "$f" = "Reels Studio.command" ] && continue
       mkdir -p "$(dirname "$f")"
       cp "$SRC/studio-mac/$f" "$f"
     done < <(git -C "$SRC/studio-mac" ls-files)
