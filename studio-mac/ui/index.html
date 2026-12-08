@@ -229,7 +229,7 @@ function card(j){
     const v = chosen[j.id] || j.versions[j.versions.length-1];
     const cov = j.covers.includes(`cover-v${v}.png`) ? `cover-v${v}.png` : j.covers[j.covers.length-1];
     body = media(j) + `<div class="row"><a class="btn small" href="/files/${j.id}/out/v${v}.mp4" download="${esc(j.name)}.mp4">Stáhnout video</a>${cov ? `<a class="btn small ghost" href="/files/${j.id}/out/${cov}" download="${esc(j.name)} cover.png">Stáhnout cover</a>` : ''}<button class="btn small ghost" data-a="reveal">Ukázat ve Finderu</button>
-      ${st === 'approved' ? '<button class="btn small ghost" data-a="posted">Zveřejněno</button>' : '<button class="btn small ghost" data-a="unpost">Vrátit</button>'}</div>`;
+      ${st === 'approved' ? '<button class="btn small ghost" data-a="tocheck">Vrátit ke kontrole</button><button class="btn small ghost" data-a="posted">Zveřejněno</button>' : '<button class="btn small ghost" data-a="unpost">Vrátit</button>'}</div>`;
   }
   return `<article class="card job" data-id="${j.id}"><div class="top"><div><h3 class="jname" data-a="rename" tabindex="0" role="button" title="Klepnutím přejmenujete">${esc(j.name)}</h3><span class="step">${new Date(j.created).toLocaleDateString('cs-CZ')}</span></div><span class="pill ${st}">${STAGE[st] || st}</span></div>${body}
     <details><summary>Smazat</summary><button class="btn small ghost" data-a="delete" style="margin-top:8px">Opravdu smazat zakázku</button></details></article>`;

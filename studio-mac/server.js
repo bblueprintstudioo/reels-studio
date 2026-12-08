@@ -169,6 +169,11 @@ const server = http.createServer(async (req, res) => {
       meta.stage = p[3] === 'approve' ? 'approved' : p[3] === 'posted' ? 'posted' : 'approved';
       writeJSON(path.join(d, 'meta.json'), meta); return send(res, 200, jobInfo(id));
     }
+    if (req.method === 'POST' && p[3] === 'tocheck') {
+      const meta = readJSON(path.join(d, 'meta.json')); meta.stage = 'working'; writeJSON(path.join(d, 'meta.json'), meta);
+      const sp = path.join(d, 'status.json'); writeJSON(sp, { ...readJSON(sp, {}), state: 'review' });
+      return send(res, 200, jobInfo(id));
+    }
     if (req.method === 'POST' && p[3] === 'rename') {
       const b = await body(req); const name = String(b.name || '').trim().slice(0, 80);
       if (!name) return send(res, 400, { error: 'Prázdný název' });
