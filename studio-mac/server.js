@@ -3,6 +3,7 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
+const os = require('os');
 const { spawn, execFile } = require('child_process');
 
 const APP = __dirname;
@@ -105,6 +106,10 @@ function serveFile(req, res, file) {
 const server = http.createServer(async (req, res) => {
   const u = new URL(req.url, 'http://localhost');
   const p = u.pathname.split('/').filter(Boolean);
+  // Z místní sítě (telefon) povolit jen stahování hotových souborů; vše ostatní jen z tohoto Macu.
+  const ra = req.socket.remoteAddress || '';
+  const local = ra === '127.0.0.1' || ra === '::1' || ra === '::ffff:127.0.0.1';
+  if (!local && !(req.method === 'GET' && p[0] === 'files')) { res.writeHead(403); return res.end(); }
   try {
     if (req.method === 'GET' && (u.pathname === '/' || u.pathname === '/index.html')) return serveFile(req, res, path.join(APP, 'ui/index.html'));
     if (req.method === 'GET' && p[0] === 'ui') return serveFile(req, res, path.join(APP, 'ui', path.basename(p[1] || '')));
@@ -114,6 +119,15 @@ const server = http.createServer(async (req, res) => {
       return serveFile(req, res, f);
     }
     if (p[0] !== 'api') { res.writeHead(404); return res.end(); }
+    if (req.method === 'GET' && p[1] === 'lan') {
+      const ifs = os.networkInterfaces(); let ip = null, fallback = null;
+      for (const nm of Object.keys(ifs)) for (const a of ifs[nm] || []) {
+        if (a.family !== 'IPv4' || a.internal) continue;
+        if (!fallback) fallback = a.address;
+        if (/^(192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.)/.test(a.address)) { ip = a.address; break; }
+      }
+      return send(res, 200, { ip: ip || fallback, port: PORT });
+    }
     if (req.method === 'GET' && p[1] === 'effects') {
       const dir = path.join(APP, 'effects');
       const list = fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => f.endsWith('.json')).map(f => readJSON(path.join(dir, f), null)).filter(Boolean) : [];
@@ -199,7 +213,7 @@ const server = http.createServer(async (req, res) => {
     send(res, 404, { error: 'Neznámá akce' });
   } catch (e) { send(res, 500, { error: e.message }); }
 });
-server.listen(PORT, '127.0.0.1', () => {
+server.listen(PORT, '0.0.0.0', () => {
   console.log(`Reels Studio běží na http://localhost:${PORT}`);
   // zakázky, které při minulém vypnutí zůstaly rozpracované, označit k obnovení
   for (const n of fs.readdirSync(JOBS)) {

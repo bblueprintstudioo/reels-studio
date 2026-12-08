@@ -57,6 +57,14 @@ textarea{min-height:150px;resize:vertical}
 .pill.review{background:var(--fg);color:#fff}.pill.error{background:#f3d9d4;color:var(--err)}.pill.approved{background:#dbe9df;color:var(--ok)}
 .tags{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
 .tag{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:99px;background:var(--taupe);color:#fff;white-space:nowrap}
+.modal{position:fixed;inset:0;background:rgba(34,35,35,.55);display:flex;align-items:center;justify-content:center;padding:20px;z-index:50}
+.modal[hidden]{display:none}
+.modal .sheet{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px 24px;max-width:360px;width:100%;text-align:center;position:relative}
+.modal .sheet h3{margin-bottom:6px}
+.modal .x{position:absolute;top:10px;right:14px;border:none;background:none;font-size:26px;line-height:1;color:var(--muted);cursor:pointer}
+.qr{width:260px;height:260px;margin:16px auto 6px;display:flex;align-items:center;justify-content:center}
+.qr svg{width:100%;height:100%;display:block}
+#shareUrl{word-break:break-all;color:var(--muted)}
 .step{font-size:14px;color:var(--muted)}
 .elapsed{font-variant-numeric:tabular-nums}
 .jname{cursor:text}
@@ -145,6 +153,17 @@ details summary{cursor:pointer;color:var(--muted);font-size:14px}
   <details style="margin-top:30px"><summary>Zveřejněná reelska</summary><div class="grid" id="done" style="margin-top:14px"></div></details>
 </div>
 
+<div id="share" class="modal" hidden>
+  <div class="sheet">
+    <button class="x" data-a="share-close" aria-label="Zavřít">&times;</button>
+    <h3>Poslat do telefonu</h3>
+    <p class="sub" id="shareMsg">Naskenujte QR kód foťákem v iPhonu – video se otevře a uložíte ho do Fotek. Mac i telefon musí být na stejné Wi-Fi.</p>
+    <div id="shareQr" class="qr"></div>
+    <p class="step" id="shareUrl"></p>
+  </div>
+</div>
+
+<script src="/ui/qrcode.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -253,7 +272,7 @@ function card(j){
   if(st === 'approved' || st === 'posted'){
     const v = chosen[j.id] || j.versions[j.versions.length-1];
     const cov = j.covers.includes(`cover-v${v}.png`) ? `cover-v${v}.png` : j.covers[j.covers.length-1];
-    body = media(j) + `<div class="row"><a class="btn small" href="/files/${j.id}/out/v${v}.mp4" download="${esc(j.name)}.mp4">Stáhnout video</a>${cov ? `<a class="btn small ghost" href="/files/${j.id}/out/${cov}" download="${esc(j.name)} cover.png">Stáhnout cover</a>` : ''}<button class="btn small ghost" data-a="reveal">Ukázat ve Finderu</button>
+    body = media(j) + `<div class="row"><a class="btn small" href="/files/${j.id}/out/v${v}.mp4" download="${esc(j.name)}.mp4">Stáhnout video</a>${cov ? `<a class="btn small ghost" href="/files/${j.id}/out/${cov}" download="${esc(j.name)} cover.png">Stáhnout cover</a>` : ''}<button class="btn small ghost" data-a="share" data-file="/files/${j.id}/out/v${v}.mp4">Sdílet do telefonu</button><button class="btn small ghost" data-a="reveal">Ukázat ve Finderu</button>
       ${st === 'approved' ? '<button class="btn small ghost" data-a="tocheck">Vrátit ke kontrole</button><button class="btn small ghost" data-a="posted">Zveřejněno</button>' : '<button class="btn small ghost" data-a="unpost">Vrátit</button>'}</div>`;
   }
   return `<article class="card job" data-id="${j.id}"><div class="top"><div><h3 class="jname" data-a="rename" tabindex="0" role="button" title="Klepnutím přejmenujete">${esc(j.name)}</h3><span class="step">${new Date(j.created).toLocaleDateString('cs-CZ')}</span></div><div class="tags">${j.format === 'story' ? '<span class="tag">Storíčko</span>' : ''}<span class="pill ${st}">${STAGE[st] || st}</span></div></div>${body}
@@ -311,9 +330,31 @@ function startRename(c, id){
   });
   inp.addEventListener('blur', () => finish(true));
 }
+function qrSvg(text){
+  const qr = qrcode(0, 'M'); qr.addData(text); qr.make();
+  const n = qr.getModuleCount(), m = 2, size = n + m * 2; let rects = '';
+  for(let r = 0; r < n; r++) for(let c = 0; c < n; c++) if(qr.isDark(r, c)) rects += `<rect x="${c + m}" y="${r + m}" width="1" height="1"/>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" shape-rendering="crispEdges"><rect width="${size}" height="${size}" fill="#fff"/><g fill="#222323">${rects}</g></svg>`;
+}
+async function openShare(file){
+  $('shareQr').innerHTML = ''; $('shareUrl').textContent = ''; $('shareMsg').textContent = 'Zjišťuji adresu v síti…';
+  $('share').hidden = false;
+  let lan; try{ lan = await (await fetch('/api/lan')).json(); }catch{ lan = null; }
+  if(!lan || !lan.ip){ $('shareMsg').textContent = 'Mac teď není připojený k Wi-Fi, takže odkaz pro telefon nejde vytvořit.'; return; }
+  const url = `http://${lan.ip}:${lan.port}${file}`;
+  $('shareMsg').textContent = 'Naskenujte QR kód foťákem v iPhonu – video se otevře a uložíte ho do Fotek. Mac i telefon musí být na stejné Wi-Fi.';
+  $('shareQr').innerHTML = qrSvg(url);
+  $('shareUrl').textContent = url;
+}
+function closeShare(){ $('share').hidden = true; $('shareQr').innerHTML = ''; }
+$('share').addEventListener('click', e => { if(e.target === $('share')) closeShare(); });
+document.addEventListener('keydown', e => { if(e.key === 'Escape' && !$('share').hidden) closeShare(); });
 document.addEventListener('click', async e => {
   const b = e.target.closest('[data-a]'); if(!b) return;
-  const c = b.closest('.job'); const id = c.dataset.id; const a = b.dataset.a;
+  const a = b.dataset.a;
+  if(a === 'share-close'){ closeShare(); return; }
+  const c = b.closest('.job'); if(!c) return; const id = c.dataset.id;
+  if(a === 'share'){ openShare(b.dataset.file); return; }
   if(a === 'rename'){ startRename(c, id); return; }
   if(a === 'ver'){ chosen[id] = +b.dataset.v; c.querySelector('video')?.pause(); document.activeElement.blur(); return refresh(); }
   if(a === 'feedback'){ const t = c.querySelector('[data-fb]').value.trim(); if(!t) return; b.disabled = true; c.querySelector('[data-fb]').value = ''; await post(id, 'feedback', {text:t}); }
