@@ -47,6 +47,24 @@ brandu (CLAUDE.md) a jejích preferencí. Pochybnosti zapiš do `notes.md`.
 8. **Napiš `notes.md`** (česky, vykání, krátce, pro Lucii): co je ve videu (délka, co bylo vystřiženo,
    kde jsou zoomy a štítky, text coveru) a seznam slov v titulcích, která má zkontrolovat.
 
+## Storíčka (brief.format = "story")
+
+Když je `brief.format` "story", nejde o reelsko, ale o **storíčko**. Cíl: **ponechat původní video
+a přidat jen titulky.** Žádný střih ani ořez obsahu, žádný cover, žádné efekty (zoom, štítky,
+screenshoty) a žádná závěrečná karta ani ztmavení/fade – konec nech tak, jak je.
+
+1. **Příprava a přepis** jako u reelska (`prep.py`, `transcribe.py`). Převod na 1080×1920 je v pořádku
+   (video z iPhonu je svislé), jen se z obsahu nic nevystřihuje.
+2. **`edit.json`**: `select` = všechny segmenty v původním pořadí (nic nevynechávej, délku neřeš).
+   `fix` = oprav jen chyby přepisu (jako u reelska). `emph` nejvýš jedno slovo na segment, nebo vynech.
+   Žádné `zooms`, `labels`, `screens` ani `cover`.
+3. **Titulky** stejný styl jako u reelsek (CLAUDE.md, styl A).
+4. **Vyrob** přes `render.py`, ale **bez coveru a bez závěrečného fade** – pokud to render.py dělá
+   natvrdo, uprav spuštění nebo skript opatrně tak, aby se u storíčka cover negeneroval a konec
+   nezatmíval; jinak nic neměň. Na konci nastav stav „ke kontrole".
+5. **`notes.md`** (česky, vykání): krátce co je ve storíčku (délka = původní) a seznam slov v titulcích
+   ke kontrole. Cover se u storíčka nedělá.
+
 ## Připomínky
 
 Lucie napsala připomínky k poslední verzi (viz `feedback.json`, poslední položka).

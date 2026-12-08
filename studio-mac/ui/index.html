@@ -25,6 +25,11 @@ h1{font-size:40px} h2{font-size:32px;margin:36px 0 4px} h3{font-size:24px}
 .details .tall{height:100%}
 .details .tall textarea{flex:1;min-height:200px}
 @media (max-width:820px){.uploads,.details{grid-template-columns:1fr}}
+.fmt{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.new.story .reel-only{display:none}
+.new.story .uploads{grid-template-columns:1fr}
+.new.story .details{display:flex;flex-direction:column}
+.new.story .details .stack{order:-1}
 label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px}
 label small{font-weight:400;color:var(--muted)}
 input[type=text],textarea,select{font:inherit;font-weight:400;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
@@ -50,6 +55,8 @@ textarea{min-height:150px;resize:vertical}
 .job .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .pill{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:99px;background:var(--s2);white-space:nowrap}
 .pill.review{background:var(--fg);color:#fff}.pill.error{background:#f3d9d4;color:var(--err)}.pill.approved{background:#dbe9df;color:var(--ok)}
+.tags{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.tag{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:99px;background:var(--taupe);color:#fff;white-space:nowrap}
 .step{font-size:14px;color:var(--muted)}
 .elapsed{font-variant-numeric:tabular-nums}
 .jname{cursor:text}
@@ -86,15 +93,20 @@ details summary{cursor:pointer;color:var(--muted);font-size:14px}
 
   <section class="card" aria-labelledby="hNew">
     <h3 id="hNew">Nové reelsko</h3>
-    <p class="sub">Nahrajte video, napište, jak má vypadat, a klikněte na Vytvořit. Titulky, střih, zoomy i cover udělám sám.</p>
+    <p class="sub" id="newSub">Nahrajte video, napište, jak má vypadat, a klikněte na Vytvořit. Titulky, střih, zoomy i cover udělám sám.</p>
     <div class="new">
+      <div class="fmt">
+        <span class="step">Formát</span>
+        <div class="seg" id="fmt"><button type="button" data-v="reel" aria-pressed="true">Reelsko</button><button type="button" data-v="story" aria-pressed="false">Storíčko</button></div>
+        <span class="step" id="fmtHint">Hotové reelsko 1080×1920 – titulky, střih, zoomy i cover.</span>
+      </div>
       <div class="uploads">
         <div>
           <div class="drop" id="dropV" tabindex="0" role="button"><b>Přetáhněte video</b><span>nebo klikněte a vyberte. Několik záběrů jednoho reelska je v pořádku.</span></div>
           <input type="file" id="fileV" accept="video/*" multiple hidden>
           <div class="files" id="listV"></div>
         </div>
-        <div>
+        <div class="reel-only">
           <div class="drop" id="dropC" tabindex="0" role="button"><b>Fotka na cover</b><span>nepovinné, jinak vyberu snímek z videa</span></div>
           <input type="file" id="fileC" accept="image/*,.heic,.HEIC" hidden>
           <div class="files" id="listC"></div>
@@ -105,12 +117,12 @@ details summary{cursor:pointer;color:var(--muted);font-size:14px}
           <textarea id="text" placeholder="Např.: Zkrať na minutu, nech tam pointu o AI. Zoom u věty „tak jsem si ho vzala do parády“."></textarea></label>
         <div class="stack">
           <label>Název <small>jen pro vás, třeba téma videa</small><input type="text" id="name" placeholder="Opravuji web po AI"></label>
-          <label>Nadpis coveru <small>| zalomí řádek, *slovo* kurzívou</small><input type="text" id="ct" placeholder="Opravuji web|po *AI*"></label>
-          <label>Podnadpis coveru <small>nepovinné</small><input type="text" id="cs" placeholder="aneb zatím o práci nepřijdu!"></label>
-          <div><span class="step">Cover</span><div class="seg" id="cv"><button type="button" data-v="foto" aria-pressed="true">S fotkou</button><button type="button" data-v="svetly" aria-pressed="false">Světlý</button><button type="button" data-v="tmavy" aria-pressed="false">Tmavý</button></div></div>
+          <label class="reel-only">Nadpis coveru <small>| zalomí řádek, *slovo* kurzívou</small><input type="text" id="ct" placeholder="Opravuji web|po *AI*"></label>
+          <label class="reel-only">Podnadpis coveru <small>nepovinné</small><input type="text" id="cs" placeholder="aneb zatím o práci nepřijdu!"></label>
+          <div class="reel-only"><span class="step">Cover</span><div class="seg" id="cv"><button type="button" data-v="foto" aria-pressed="true">S fotkou</button><button type="button" data-v="svetly" aria-pressed="false">Světlý</button><button type="button" data-v="tmavy" aria-pressed="false">Tmavý</button></div></div>
         </div>
       </div>
-      <div>
+      <div class="reel-only">
         <span class="step">Efekty</span>
         <div id="fx" class="fx"></div>
       </div>
@@ -136,7 +148,7 @@ details summary{cursor:pointer;color:var(--muted);font-size:14px}
 <script>
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let videos = [], cover = null, fxList = [], fxFiles = {}, cv = 'foto';
+let videos = [], cover = null, fxList = [], fxFiles = {}, cv = 'foto', fmt = 'reel';
 const chosen = {}; // id -> selected version
 
 function pick(drop, input, multi, onFiles){
@@ -151,6 +163,19 @@ const mb = b => (b/1048576).toFixed(b > 1e8 ? 0 : 1) + ' MB';
 pick($('dropV'), $('fileV'), true, fs => { videos = videos.concat(fs.filter(f => f.type.startsWith('video') || /\.(mov|mp4|m4v)$/i.test(f.name))); $('listV').textContent = videos.map(f => `${f.name} · ${mb(f.size)}`).join('  ·  '); if(!$('name').value && videos[0]) $('name').placeholder = videos[0].name.replace(/\.[^.]+$/, ''); });
 pick($('dropC'), $('fileC'), false, fs => { cover = fs[0] || null; $('listC').textContent = cover ? `${cover.name} · ${mb(cover.size)}` : ''; });
 $('cv').querySelectorAll('button').forEach(b => b.onclick = () => { cv = b.dataset.v; $('cv').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); });
+$('fmt').querySelectorAll('button').forEach(b => b.onclick = () => {
+  fmt = b.dataset.v;
+  $('fmt').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  document.querySelector('.new').classList.toggle('story', fmt === 'story');
+  $('fmtHint').textContent = fmt === 'story'
+    ? 'Storíčko: ponechám původní video, přidám jen titulky (bez střihu, coveru a efektů).'
+    : 'Hotové reelsko 1080×1920 – titulky, střih, zoomy i cover.';
+  $('create').textContent = fmt === 'story' ? 'Vytvořit storíčko' : 'Vytvořit reelsko';
+  $('hNew').textContent = fmt === 'story' ? 'Nové storíčko' : 'Nové reelsko';
+  $('newSub').textContent = fmt === 'story'
+    ? 'Nahrajte video a klikněte na Vytvořit. U storíčka ponechám původní video a přidám jen titulky.'
+    : 'Nahrajte video, napište, jak má vypadat, a klikněte na Vytvořit. Titulky, střih, zoomy i cover udělám sám.';
+});
 
 async function loadFx(){
   try{ fxList = await (await fetch('/api/effects')).json(); }catch{ return; }
@@ -185,7 +210,7 @@ $('create').onclick = async () => {
   $('create').disabled = true; $('upbar').hidden = false; $('upmsg').textContent = 'Nahrávám…';
   try{
     const r = await fetch('/api/jobs', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({
-      name: $('name').value.trim() || $('name').placeholder, text: $('text').value, coverTitle: $('ct').value, coverSub: $('cs').value, coverVariant: cv, effects: fxChosen() })});
+      name: $('name').value.trim() || $('name').placeholder, text: $('text').value, coverTitle: $('ct').value, coverSub: $('cs').value, coverVariant: cv, effects: fmt === 'story' ? [] : fxChosen(), format: fmt })});
     const { id } = await r.json();
     const chosenFx = fxChosen();
     const all = [...videos.map(f => [f,'video']), ...(cover ? [[cover,'cover']] : []),
@@ -231,7 +256,7 @@ function card(j){
     body = media(j) + `<div class="row"><a class="btn small" href="/files/${j.id}/out/v${v}.mp4" download="${esc(j.name)}.mp4">Stáhnout video</a>${cov ? `<a class="btn small ghost" href="/files/${j.id}/out/${cov}" download="${esc(j.name)} cover.png">Stáhnout cover</a>` : ''}<button class="btn small ghost" data-a="reveal">Ukázat ve Finderu</button>
       ${st === 'approved' ? '<button class="btn small ghost" data-a="tocheck">Vrátit ke kontrole</button><button class="btn small ghost" data-a="posted">Zveřejněno</button>' : '<button class="btn small ghost" data-a="unpost">Vrátit</button>'}</div>`;
   }
-  return `<article class="card job" data-id="${j.id}"><div class="top"><div><h3 class="jname" data-a="rename" tabindex="0" role="button" title="Klepnutím přejmenujete">${esc(j.name)}</h3><span class="step">${new Date(j.created).toLocaleDateString('cs-CZ')}</span></div><span class="pill ${st}">${STAGE[st] || st}</span></div>${body}
+  return `<article class="card job" data-id="${j.id}"><div class="top"><div><h3 class="jname" data-a="rename" tabindex="0" role="button" title="Klepnutím přejmenujete">${esc(j.name)}</h3><span class="step">${new Date(j.created).toLocaleDateString('cs-CZ')}</span></div><div class="tags">${j.format === 'story' ? '<span class="tag">Storíčko</span>' : ''}<span class="pill ${st}">${STAGE[st] || st}</span></div></div>${body}
     <details><summary>Smazat</summary><button class="btn small ghost" data-a="delete" style="margin-top:8px">Opravdu smazat zakázku</button></details></article>`;
 }
 
