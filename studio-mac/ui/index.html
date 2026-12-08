@@ -245,15 +245,20 @@ async function refresh(){
   const editing = new Set([...document.querySelectorAll('.job')].filter(c => c.contains(document.activeElement) || (c.querySelector('[data-fb]') && c.querySelector('[data-fb]').value)).map(c => c.dataset.id));
   const put = (el, list, empty) => {
     if(!list.length){ el.innerHTML = `<p class="empty">${empty}</p>`; return; }
-    const old = new Map([...el.querySelectorAll('.job')].map(c => [c.dataset.id, c]));
-    el.textContent = '';
-    for(const j of list){
-      const sig = jobSig(j), node = old.get(j.id);
-      // kartu vykreslit znovu jen když se u ní něco změnilo; jinak nechat tu stávající –
-      // zůstane zachovaná i pozice právě přehrávaného nebo posouvaného videa
-      if(node && (drawn[j.id] === sig || editing.has(j.id))){ el.appendChild(node); }
-      else { const t = document.createElement('template'); t.innerHTML = card(j); el.appendChild(t.content.firstElementChild); drawn[j.id] = sig; }
-    }
+    const have = new Map([...el.children].filter(c => c.classList && c.classList.contains('job')).map(c => [c.dataset.id, c]));
+    // Pro každou zakázku připravit uzel: beze změny recyklovat ten stávající (necháme ho být),
+    // jinak vykreslit nový. Měněné karty se v DOM dotýkáme jen tam, kde je to nutné –
+    // nedotčené zůstanou na místě, takže se jim nevynuluje odrolování ani přehrávané video.
+    const want = list.map(j => {
+      const sig = jobSig(j); let node = have.get(j.id);
+      if(!(node && (drawn[j.id] === sig || editing.has(j.id)))){
+        const t = document.createElement('template'); t.innerHTML = card(j); node = t.content.firstElementChild; drawn[j.id] = sig;
+      }
+      return node;
+    });
+    const keep = new Set(want);
+    [...el.children].forEach(ch => { if(!keep.has(ch)) el.removeChild(ch); });
+    want.forEach((node, i) => { if(el.children[i] !== node) el.insertBefore(node, el.children[i] || null); });
   };
   put($('work'), jobs.filter(j => ['working','review','error','draft'].includes(j.stage)), 'Nic se teď nevyrábí.');
   put($('ready'), jobs.filter(j => j.stage === 'approved'), 'Zatím tu nic není.');
