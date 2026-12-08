@@ -52,6 +52,9 @@ textarea{min-height:150px;resize:vertical}
 .pill.review{background:var(--fg);color:#fff}.pill.error{background:#f3d9d4;color:var(--err)}.pill.approved{background:#dbe9df;color:var(--ok)}
 .step{font-size:14px;color:var(--muted)}
 .elapsed{font-variant-numeric:tabular-nums}
+.jname{cursor:text}
+.jname:hover{text-decoration:underline dotted;text-underline-offset:4px;text-decoration-color:var(--taupe)}
+.jname-in{font-family:Forum,Georgia,serif;font-weight:400;font-size:24px;line-height:1.1;color:var(--fg);background:var(--surface);border:1px solid var(--taupe);border-radius:8px;padding:2px 8px;width:100%}
 .spin{display:inline-block;width:12px;height:12px;border:2px solid var(--taupe);border-right-color:transparent;border-radius:50%;animation:s 1s linear infinite;vertical-align:-1px;margin-right:6px}
 @keyframes s{to{transform:rotate(360deg)}}
 .media{display:grid;grid-template-columns:1.25fr 1fr;gap:10px}
@@ -228,12 +231,12 @@ function card(j){
     body = media(j) + `<div class="row"><a class="btn small" href="/files/${j.id}/out/v${v}.mp4" download="${esc(j.name)}.mp4">Stáhnout video</a>${cov ? `<a class="btn small ghost" href="/files/${j.id}/out/${cov}" download="${esc(j.name)} cover.png">Stáhnout cover</a>` : ''}<button class="btn small ghost" data-a="reveal">Ukázat ve Finderu</button>
       ${st === 'approved' ? '<button class="btn small ghost" data-a="posted">Zveřejněno</button>' : '<button class="btn small ghost" data-a="unpost">Vrátit</button>'}</div>`;
   }
-  return `<article class="card job" data-id="${j.id}"><div class="top"><div><h3>${esc(j.name)}</h3><span class="step">${new Date(j.created).toLocaleDateString('cs-CZ')}</span></div><span class="pill ${st}">${STAGE[st] || st}</span></div>${body}
+  return `<article class="card job" data-id="${j.id}"><div class="top"><div><h3 class="jname" data-a="rename" tabindex="0" role="button" title="Klepnutím přejmenujete">${esc(j.name)}</h3><span class="step">${new Date(j.created).toLocaleDateString('cs-CZ')}</span></div><span class="pill ${st}">${STAGE[st] || st}</span></div>${body}
     <details><summary>Smazat</summary><button class="btn small ghost" data-a="delete" style="margin-top:8px">Opravdu smazat zakázku</button></details></article>`;
 }
 
 let drawn = {};  // id -> podpis karty, která je právě vykreslená
-const jobSig = j => JSON.stringify([j.stage, j.step, j.versions, j.covers, j.notes.length, chosen[j.id]]);
+const jobSig = j => JSON.stringify([j.name, j.stage, j.step, j.versions, j.covers, j.notes.length, chosen[j.id]]);
 async function refresh(){
   let jobs;
   try{ jobs = await (await fetch('/api/jobs')).json(); $('conn').textContent = ''; }
@@ -258,9 +261,30 @@ async function refresh(){
   const ids = new Set(jobs.map(j => j.id)); Object.keys(drawn).forEach(k => { if(!ids.has(k)) delete drawn[k]; });
   tickElapsed();
 }
+function startRename(c, id){
+  const h = c.querySelector('.jname');
+  if(!h || h.tagName === 'INPUT') return;
+  const orig = h.textContent;
+  const inp = document.createElement('input');
+  inp.type = 'text'; inp.className = 'jname-in'; inp.maxLength = 80; inp.value = orig;
+  h.replaceWith(inp); inp.focus(); inp.select();
+  let done = false;
+  const finish = async save => {
+    if(done) return; done = true;
+    const nv = inp.value.trim();
+    if(save && nv && nv !== orig){ await post(id, 'rename', {name: nv}); }
+    refresh();
+  };
+  inp.addEventListener('keydown', e => {
+    if(e.key === 'Enter'){ e.preventDefault(); finish(true); }
+    else if(e.key === 'Escape'){ e.preventDefault(); finish(false); }
+  });
+  inp.addEventListener('blur', () => finish(true));
+}
 document.addEventListener('click', async e => {
   const b = e.target.closest('[data-a]'); if(!b) return;
   const c = b.closest('.job'); const id = c.dataset.id; const a = b.dataset.a;
+  if(a === 'rename'){ startRename(c, id); return; }
   if(a === 'ver'){ chosen[id] = +b.dataset.v; c.querySelector('video')?.pause(); document.activeElement.blur(); return refresh(); }
   if(a === 'feedback'){ const t = c.querySelector('[data-fb]').value.trim(); if(!t) return; b.disabled = true; c.querySelector('[data-fb]').value = ''; await post(id, 'feedback', {text:t}); }
   else if(a === 'delete'){ await post(id, 'delete'); }
