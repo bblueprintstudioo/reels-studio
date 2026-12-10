@@ -106,10 +106,13 @@ function serveFile(req, res, file) {
 const server = http.createServer(async (req, res) => {
   const u = new URL(req.url, 'http://localhost');
   const p = u.pathname.split('/').filter(Boolean);
-  // Z místní sítě (telefon) povolit jen stahování hotových souborů; vše ostatní jen z tohoto Macu.
-  const ra = req.socket.remoteAddress || '';
-  const local = ra === '127.0.0.1' || ra === '::1' || ra === '::ffff:127.0.0.1';
-  if (!local && !(req.method === 'GET' && p[0] === 'files')) { res.writeHead(403); return res.end(); }
+  // Tento Mac i zařízení na domácí Wi‑Fi (telefon) mají plný přístup – včetně nahrávání.
+  // Z veřejné sítě (kdyby se server někam vystavil) jen stahování hotových souborů.
+  const ra = (req.socket.remoteAddress || '').replace(/^::ffff:/, '');
+  const local = ra === '127.0.0.1' || ra === '::1';
+  const lan = /^(192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.|169\.254\.)/.test(ra);
+  const trusted = local || lan;
+  if (!trusted && !(req.method === 'GET' && p[0] === 'files')) { res.writeHead(403); return res.end(); }
   try {
     if (req.method === 'GET' && (u.pathname === '/' || u.pathname === '/index.html')) return serveFile(req, res, path.join(APP, 'ui/index.html'));
     if (req.method === 'GET' && p[0] === 'ui') return serveFile(req, res, path.join(APP, 'ui', path.basename(p[1] || '')));

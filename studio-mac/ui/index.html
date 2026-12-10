@@ -13,6 +13,7 @@
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 Nunito,system-ui,sans-serif;padding:0 16px 64px}
 .wrap{max-width:1180px;margin:0 auto}
 header{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:28px 0 18px}
+.hdr-r{display:flex;align-items:center;gap:14px}
 h1,h2,h3{font-family:Forum,Georgia,serif;font-weight:400;margin:0}
 h1{font-size:40px} h2{font-size:32px;margin:36px 0 4px} h3{font-size:24px}
 .sub{color:var(--muted);margin:0 0 16px}
@@ -96,7 +97,7 @@ details summary{cursor:pointer;color:var(--muted);font-size:14px}
 <div class="wrap">
   <header>
     <div><p class="kick">Lucie Tomanová</p><h1>Reels Studio</h1></div>
-    <span class="step" id="conn"></span>
+    <div class="hdr-r"><button class="btn small ghost" data-a="phone">Nahrát z telefonu</button><span class="step" id="conn"></span></div>
   </header>
 
   <section class="card" aria-labelledby="hNew">
@@ -156,7 +157,7 @@ details summary{cursor:pointer;color:var(--muted);font-size:14px}
 <div id="share" class="modal" hidden>
   <div class="sheet">
     <button class="x" data-a="share-close" aria-label="Zavřít">&times;</button>
-    <h3>Poslat do telefonu</h3>
+    <h3 id="shareTitle">Poslat do telefonu</h3>
     <p class="sub" id="shareMsg">Naskenujte QR kód foťákem v iPhonu – video se otevře a uložíte ho do Fotek. Mac i telefon musí být na stejné Wi-Fi.</p>
     <div id="shareQr" class="qr"></div>
     <p class="step" id="shareUrl"></p>
@@ -337,12 +338,23 @@ function qrSvg(text){
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" shape-rendering="crispEdges"><rect width="${size}" height="${size}" fill="#fff"/><g fill="#222323">${rects}</g></svg>`;
 }
 async function openShare(file){
-  $('shareQr').innerHTML = ''; $('shareUrl').textContent = ''; $('shareMsg').textContent = 'Zjišťuji adresu v síti…';
+  $('shareQr').innerHTML = ''; $('shareUrl').textContent = ''; $('shareTitle').textContent = 'Poslat do telefonu'; $('shareMsg').textContent = 'Zjišťuji adresu v síti…';
   $('share').hidden = false;
   let lan; try{ lan = await (await fetch('/api/lan')).json(); }catch{ lan = null; }
   if(!lan || !lan.ip){ $('shareMsg').textContent = 'Mac teď není připojený k Wi-Fi, takže odkaz pro telefon nejde vytvořit.'; return; }
   const url = `http://${lan.ip}:${lan.port}${file}`;
   $('shareMsg').textContent = 'Naskenujte QR kód foťákem v iPhonu – video se otevře a uložíte ho do Fotek. Mac i telefon musí být na stejné Wi-Fi.';
+  $('shareQr').innerHTML = qrSvg(url);
+  $('shareUrl').textContent = url;
+}
+async function openPhone(){
+  $('shareQr').innerHTML = ''; $('shareUrl').textContent = ''; $('shareTitle').textContent = 'Nahrát z telefonu';
+  $('shareMsg').textContent = 'Zjišťuji adresu v síti…';
+  $('share').hidden = false;
+  let lan; try{ lan = await (await fetch('/api/lan')).json(); }catch{ lan = null; }
+  if(!lan || !lan.ip){ $('shareMsg').textContent = 'Mac teď není připojený k Wi-Fi, takže Studio v telefonu zatím otevřít nejde.'; return; }
+  const url = `http://${lan.ip}:${lan.port}/`;
+  $('shareMsg').textContent = 'Naskenujte QR kód foťákem v iPhonu – otevře se Studio přímo v telefonu a video z Fotek nahrajete rovnou, bez posílání do MacBooku. Mac i telefon musí být na stejné Wi-Fi a Mac zapnutý se spuštěným Studiem.';
   $('shareQr').innerHTML = qrSvg(url);
   $('shareUrl').textContent = url;
 }
@@ -353,6 +365,7 @@ document.addEventListener('click', async e => {
   const b = e.target.closest('[data-a]'); if(!b) return;
   const a = b.dataset.a;
   if(a === 'share-close'){ closeShare(); return; }
+  if(a === 'phone'){ openPhone(); return; }
   const c = b.closest('.job'); if(!c) return; const id = c.dataset.id;
   if(a === 'share'){ openShare(b.dataset.file); return; }
   if(a === 'rename'){ startRename(c, id); return; }
