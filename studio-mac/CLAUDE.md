@@ -27,5 +27,7 @@ efektu je v `PRODUCTION.md`, část „Nový efekt“. Screenshoty webů: karta 
 - 2026-12-04: **Žádná závěrečná karta.** Konec jen plynulé ztmavnutí obrazu i zvuku (~1 s).
 - 2026-12-04: **Délka nejvýš 1 minuta.** Z delší řeči vybrat nejsilnější pasáže.
 - 2026-12-04: Ve videu jedno písmo (Nunito), zvýrazněné slovo bez změny písma.
+- 2026-12-11: **Nadpis na coveru o kousek výš** než na střed (jako cover „POV diktování"). Nižší `textY`
+  u varianty „foto"; šablona `covers/cover.html` už blok nadpisu zvedá. Text nesmí zakrýt obličej.
 - Líbí se: zoom na obličej na konci sekce („Tak jsem si ho vzala do parády“), štítky sekcí, ukazatel průběhu dole.
 - Nelíbí se: ručně psaná písma, bílý rámeček kolem fotky na coveru.
